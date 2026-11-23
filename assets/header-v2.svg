@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1839 95" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="surface"><stop stop-color="#eef4f4"/><stop offset=".38" stop-color="#f0f6f7"/><stop offset="1" stop-color="#f5fafb"/></linearGradient>
+  <linearGradient id="rim"><stop stop-color="#daf2df"/><stop offset=".27" stop-color="#eff8f4"/><stop offset="1" stop-color="#f5fafb"/></linearGradient>
+ </defs>
+ <path fill="url(#rim)" d="M0 0H1839V82H530C431 82 356 95 247 95C142 95 57 86 0 73Z"/>
+ <path fill="url(#surface)" d="M0 0H1839V82H530C425 82 356 92 248 92C136 91 56 71 0 45Z"/>
+</svg>

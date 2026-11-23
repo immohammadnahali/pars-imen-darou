@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1177 620" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="strand"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#e4faff" stop-opacity=".35"/><stop offset=".65" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#daf5ff" stop-opacity=".15"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#d5f7ff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<ellipse cx="775" cy="453" rx="135" ry="165" fill="url(#halo)"/>
+<g id="leaf" transform="translate(783 175)" opacity=".55">
+ <path fill="#f1fcf9" d="M8 78C-8 33 22 12 64 0C65 37 46 70 8 78Z"/>
+ <g fill="none" stroke="#6d9b9d" stroke-width="1.7"><path d="M1 89Q24 56 52 14M19 64L14 39M29 50L26 26M40 35L38 16M19 64L43 60M29 50L54 43"/></g>
+</g>
+<g id="molecule" transform="translate(885 184)" fill="none" stroke="#f5ffff" stroke-width="2" opacity=".56">
+ <path d="M14 24L38 19L57 41L47 67L20 70L4 47ZM57 41L80 38L96 60L87 84L62 88L47 67M62 88L55 111M38 19L49 3M4 47L-10 43M87 84L101 96"/>
+ <g fill="#d9f1ed"><circle cx="49" cy="3" r="3"/><circle cx="-10" cy="43" r="3"/><circle cx="55" cy="111" r="3"/><circle cx="101" cy="96" r="3"/></g>
+</g>
+<g id="light-arcs" fill="none" stroke="url(#strand)">
+ <path stroke-width="1.2" d="M530 50C400 210 180 165 274 244C360 316 724 254 773 395C818 520 724 558 701 620"/>
+ <path stroke-width="1" opacity=".65" d="M185 189C320 345 735 205 790 402C819 508 747 567 713 620"/>
+</g>
+<g id="dna-glow" fill="none" stroke="url(#strand)" filter="url(#soft)" stroke-width="6" opacity=".4"><path d="M625 620C718 527 782 377 990 419M658 620C739 564 806 391 1004 412"/></g>
+<g id="dna" fill="none" stroke="url(#strand)" stroke-width="2">
+ <path d="M625 620C718 527 782 377 990 419M658 620C739 564 806 391 1004 412"/>
+ <path stroke-width="1.5" d="M646 598L675 607M662 579L695 587M679 556L713 568M697 533L732 545M717 509L753 519M739 486L775 492M762 465L799 468M788 446L825 448M815 432L852 434M844 422L881 425M875 415L911 419M907 412L941 417M940 413L971 415"/>
+</g></svg>

@@ -1,0 +1,29 @@
+﻿node_modules/
+.npm-cache/
+.vscode/
+__pycache__/
+*.pyc
+
+# Backups and archives
+*.zip
+*.bak
+*.old
+
+# Development screenshots and comparisons
+before-*.png
+after-*.png
+header-before-*.png
+header-after-*.png
+header-comparison.png
+header-v3.png
+crop-*.png
+difference.png
+overlay.png
+side-by-side.png
+preview-*.png
+recovery-*.png
+v*-*.png
+
+# Local development and source files
+source-site.html
+elementor-import-source.php

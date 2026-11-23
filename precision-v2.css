@@ -1,0 +1,169 @@
+/* Pilot scope: header, hero/category row, and the OUR PURPOSE frame only. */
+.pid.pid { --pid-header-h: 82px; padding-top: var(--pid-header-h); }
+.pid .pid-header {
+ position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+ height: var(--pid-header-h); min-height: 0; padding: 0 3.5%;
+ background: none; isolation: isolate;
+ transition: transform .3s ease, opacity .25s ease;
+}
+.pid .pid-header::before {
+ content: ''; position: absolute; inset: 0 0 -12px; z-index: -1;
+ background: url('assets/header-v2.svg') center / 100% 100% no-repeat;
+ pointer-events: none; filter: drop-shadow(0 3px 5px #215e6810);
+}
+.pid .pid-header::after { display: none; }
+.pid .pid-header.is-scroll-hidden { transform: translateY(calc(-100% - 16px)); opacity: 0; pointer-events: none; }
+.pid .pid-brand { width: 176px; flex-basis: 176px; }
+.pid .pid-tools { gap: 11px; }
+.pid .pid-tools > span { border-left: 1px solid #52788940; padding-left: 11px; }
+.pid .pid-search-open { border-left: 1px solid #52788940 !important; border-radius: 0; margin-left: 2px; }
+.pid .pid-tools svg { width: 19px; height: 19px; }
+.pid .pid-hero-photo::after { background-image: url('assets/hero-v2-frame.svg'); }
+.pid .pid-hero-photo img {
+ -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20490%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H979C982%20160%20875%20310%20704%20393C487%20495%20197%20480%200%20416Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20490%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H979C982%20160%20875%20310%20704%20393C487%20495%20197%20480%200%20416Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E");
+}
+.pid .pid-hero-controls [data-hero="next"] { left: 24px; right: auto; }
+.pid .pid-hero-controls [data-hero="prev"] { right: 18px; left: auto; }
+.pid .pid-hero-controls [data-hero] svg { width: 19px; height: 19px; display: block; margin: auto; }
+.pid .pid-hero::before { width: 23%; height: 54%; left: 43%; top: 11%; opacity: .19; }
+.pid .pid-categories .pid-orb {
+ padding: 26px; border: 0;
+ background: url('assets/sphere-v2.svg') center / 100% 100% no-repeat;
+ backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+ box-shadow: 0 5px 10px #337a8b12;
+}
+.pid .pid-categories .pid-orb::before, .pid .pid-categories .pid-orb::after { display: none; }
+.pid .pid-category:hover .pid-orb { transform: scale(1.035); box-shadow: 0 4px 16px #3c9c952b; }
+.pid .pid-category:hover .pid-category-label .elementor-button { color: #087c45; }
+.pid .pid-purpose::before { display: none; }
+.pid .pid-organic-photo { height: 450px; }
+.pid .pid-organic-photo::before { background-image: url('assets/purpose-v2-frame.svg'); }
+.pid .pid-organic-photo img {
+ -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20550%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M28%20426C110%20402%20112%20281%20237%20176C422%2020%20683%2019%20861%20134C989%20217%201012%20367%20887%20431C706%20524%20420%20439%20238%20453C150%20460%2082%20448%2028%20426Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20550%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M28%20426C110%20402%20112%20281%20237%20176C422%2020%20683%2019%20861%20134C989%20217%201012%20367%20887%20431C706%20524%20420%20439%20238%20453C150%20460%2082%20448%2028%20426Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E");
+}
+.admin-bar .pid .pid-header { top: 32px; }
+@media(max-width:1100px) {
+ .pid .pid-brand { width: 170px; flex-basis: 170px; }
+ .pid .pid-organic-photo { height: 390px; }
+}
+@media(max-width:800px) {
+ .pid.pid { --pid-header-h: 78px; }
+ .pid .pid-organic-photo { height: 330px; }
+ .pid .pid-categories .pid-orb { padding: 22px; }
+}
+@media(max-width:782px) { .admin-bar .pid .pid-header { top: 46px; } }
+@media(max-width:600px) {
+ .pid.pid { --pid-header-h: 72px; }
+ .pid .pid-brand { width: 150px; flex-basis: 150px; }
+ .pid .pid-tools { gap: 5px; font-size: 11px; }
+ .pid .pid-tools > span { display: inline; padding-left: 6px; }
+ .pid .pid-tools button { width: 32px; padding: 6px; }
+ .pid .pid-header { gap: 6px; padding-inline: 3%; }
+ .pid .pid-hero-controls [data-hero="next"] { left: 13px; right: auto; }
+ .pid .pid-hero-controls [data-hero="prev"] { right: 13px; left: auto; }
+ .pid .pid-organic-photo { height: 285px; }
+}
+@media(prefers-reduced-motion:reduce) { .pid .pid-header { transition: none; } }
+.elementor-editor-active .pid.pid { padding-top: 0; }
+.elementor-editor-active .pid .pid-header { position: relative; }
+
+/* V2.1-HERO: limited to hero and seven categories. */
+.pid .pid-hero .pid-hero-copy h1 { color:#11475e; }
+.pid .pid-hero .pid-hero-copy h1 .pid-emphasis { color:inherit; }
+.pid .pid-hero .pid-hero-copy .elementor-button { min-width:154px; }
+.pid .pid-hero .pid-hero-copy .elementor-button::after { content:"\2192"; margin-right:14px; font-size:19px; }
+.pid .pid-hero .pid-hero-photo img { object-fit:cover; object-position:47% 47%; }
+.pid .pid-categories .pid-orb { filter:saturate(1.15); }
+.pid .pid-categories .pid-category-label .elementor-button { color:#124d65; }
+@media(min-width:1101px){ .pid .pid-hero .pid-slide { grid-template-columns:36% 64%; } .pid .pid-hero .pid-hero-copy { padding-right:14%; } }
+
+/* V2.2: reference reconstruction limited to header, hero and categories. */
+.pid .pid-header { padding-inline:3.5%; }
+.pid .pid-header .pid-navigation nav { gap:clamp(19px,2vw,38px); }
+.pid .pid-header .pid-navigation nav a { color:#21485b; font-size:14px; }
+.pid .pid-header .pid-navigation nav a:first-child { color:#087c45; }
+.pid .pid-hero .pid-hero-copy h1 { color:#0b4058; }
+.pid .pid-hero .pid-hero-copy p { max-width:470px; }
+.pid .pid-hero .pid-hero-controls [data-hero] { background:#f7ffffe8; color:#088b63; }
+.pid .pid-categories .pid-orb { background:url('assets/sphere-v2.svg') center / 100% 100% no-repeat; }
+@media(min-width:1101px){.pid .pid-hero .pid-slide {grid-template-columns:36% 64%;} .pid .pid-hero .pid-hero-copy {padding:40px 16% 85px 5%;}}
+@media(max-width:800px){.pid .pid-header .pid-navigation nav {gap:0;}.pid .pid-header .pid-navigation nav a {font-size:16px;}}
+@media(min-width:1500px){
+ .pid .pid-header .pid-brand {width:260px;flex-basis:260px;}
+ .pid .pid-categories {width:min(1500px,88%);}
+ .pid .pid-categories .pid-orb {width:150px;height:150px;padding:36px;}
+ .pid .pid-categories .pid-orb img {width:78px;height:78px;}
+ .pid .pid-categories .pid-category-label .elementor-button {font-size:17px;}
+ .pid .pid-hero .pid-hero-copy h1 {font-size:52px;}
+ .pid .pid-hero .pid-hero-copy p {font-size:18px;}
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:15px;}
+}
+/* V2.3 header-only alignment against the 1839px reference. */
+@media(min-width:1101px){
+ .pid .pid-header {padding-inline:3.4%;gap:0;}
+ .pid .pid-header .pid-brand {width:288px;flex-basis:288px;}
+ .pid .pid-header .pid-navigation nav {gap:clamp(25px,2.15vw,40px);}
+ .pid .pid-header .pid-navigation nav a {font-size:14px;font-weight:600;color:#254b5d;}
+ .pid .pid-header .pid-navigation nav a:first-child {color:#087c45;}
+ .pid .pid-header .pid-tools {font-size:15px;gap:13px;}
+ .pid .pid-header .pid-tools svg {width:22px;height:22px;}
+}
+@media(min-width:1101px){.pid .pid-header .pid-brand {width:246px;flex-basis:246px;}}
+@media (min-width:1101px) {
+ .pid .pid-header .pid-navigation {position:absolute;left:28.06%;width:40.45%;margin:0;}
+ .pid .pid-header .pid-navigation nav {justify-content:space-between;gap:0;}
+ .pid .pid-header .pid-navigation nav a {font-size:clamp(13px,.9vw,16.5px);}
+ .pid .pid-header .pid-tools {position:absolute;left:4.15%;top:50%;transform:translateY(-50%);font-size:16px;}
+ .pid .pid-header .pid-brand {width:288px;flex-basis:288px;}
+ .pid .pid-header .pid-brand-logo a {display:block;position:relative;width:288px;height:82px;}
+ .pid .pid-header .pid-brand-logo img {opacity:0;height:100%;width:100%;}
+ .pid .pid-header .pid-brand-logo a::before,.pid .pid-header .pid-brand-logo a::after {content:'';position:absolute;background-image:url('assets/logo-header-transparent.png');background-repeat:no-repeat;mix-blend-mode:multiply;}
+ .pid .pid-header .pid-brand-logo a::before {left:0;top:14px;width:182px;height:70px;background-size:309px 110px;background-position:right center;}
+ .pid .pid-header .pid-brand-logo a::after {right:0;top:18px;width:98px;height:68px;background-size:246px 113px;background-position:left center;}
+}
+@media (min-width:1101px) {
+ .pid .pid-header .pid-tools {width:174px;justify-content:space-between;gap:0;}
+ .pid .pid-header .pid-tools > span {line-height:20px;padding-left:14px;}
+ .pid .pid-header .pid-search-open {height:23px;width:50px;padding:0 0 0 18px;}
+ .pid .pid-header .pid-tools svg {width:29px;height:29px;}
+ .pid .pid-header .pid-brand-logo a::before {top:19px;width:184px;background-size:312px 113px;}
+ .pid .pid-header .pid-brand-logo a::after {top:20px;}
+ .pid .pid-header .pid-navigation nav a:first-child::after {height:2px;width:32px;bottom:-3px;border-radius:2px;}
+}
+/* Let the first row meet the shallow edge of the fixed header. */
+.pid.pid { padding-top:calc(var(--pid-header-h) - 12px); }
+.pid .pid-header .pid-brand-logo { transform:scale(.82); transform-origin:right center; }
+@media(min-width:1101px) {
+ .pid .pid-hero .pid-hero-photo { align-self:start; }
+}
+.elementor-editor-active .pid.pid { padding-top:0; }
+.pid .pid-header .pid-navigation nav a::after {
+ content:"";
+ position:absolute;
+ right:0;
+ bottom:-3px;
+ width:min(32px,100%);
+ height:2px;
+ border-radius:2px;
+ background:var(--pid-green);
+ opacity:0;
+ transform:scaleX(.35);
+ transform-origin:right;
+ transition:opacity 240ms ease-in-out, transform 280ms ease-in-out;
+ pointer-events:none;
+}
+.pid .pid-header .pid-navigation nav a:first-child::after,
+.pid .pid-header .pid-navigation nav a:is(:hover,:focus-visible)::after {
+ opacity:1;
+ transform:scaleX(1);
+}
+.pid .pid-header .pid-navigation nav:has(a:not(:first-child):is(:hover,:focus-visible)) a:first-child::after {
+ opacity:0;
+ transform:scaleX(.35);
+}
+.pid .pid-header .pid-tools > :is(a[lang],span) {transition:text-shadow 220ms ease-in-out;}
+.pid .pid-header .pid-tools > :is(a[lang],span):is(:hover,:focus-visible) {text-shadow:0 2px 4px #17455766;}
+@media(prefers-reduced-motion:reduce) {
+ .pid .pid-header .pid-navigation nav a::after,
+ .pid .pid-header .pid-tools > :is(a[lang],span) {transition:none;}
+}
