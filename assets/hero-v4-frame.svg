@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1177 560" preserveAspectRatio="none"><defs>
-<linearGradient id="b"><stop stop-color="#0866a7"/><stop offset=".4" stop-color="#42a7bf"/><stop offset=".7" stop-color="#ddf6ef"/><stop offset="1" stop-color="#d1ede9" stop-opacity=".25"/></linearGradient>
-<linearGradient id="g" x2="0" y2="1"><stop stop-color="#bce5cc" stop-opacity=".8"/><stop offset="1" stop-color="#e2f5dd" stop-opacity=".55"/></linearGradient>
+<linearGradient id="b"><stop stop-color="#075a9f"/><stop offset=".4" stop-color="#2797b5"/><stop offset=".7" stop-color="#c5e9df"/><stop offset="1" stop-color="#d1ede9" stop-opacity=".4"/></linearGradient>
+<linearGradient id="g" x2="0" y2="1"><stop stop-color="#a6dcbc" stop-opacity=".86"/><stop offset="1" stop-color="#e2f5dd" stop-opacity=".66"/></linearGradient>
 <linearGradient id="l"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs>
-<path fill="url(#b)" d="M0 420C85 467 203 501 360 524C549 552 729 534 903 424C1085 309 1187 170 1158 0L1162 0C1193 173 1092 316 909 432C732 544 549 562 358 534C198 511 82 481 0 435Z"/>
-<path fill="url(#g)" d="M0 435C82 481 198 511 358 534C549 562 732 544 909 432C731 551 548 570 355 544C195 523 78 500 0 459Z"/>
-<g fill="none" stroke="url(#l)"><path stroke-width="1.6" d="M0 420C85 467 203 501 360 524C549 552 729 534 903 424C1085 309 1187 170 1158 0"/><path stroke-width="1" d="M0 435C82 481 198 511 358 534C549 562 732 544 909 432"/><path opacity=".6" d="M0 459C78 500 195 523 355 544C548 570 731 551 909 432"/></g></svg>
+<path fill="url(#b)" d="M0 420C85 467 203 501 360 524C549 552 729 534 903 424C1085 309 1187 170 1158 0L1162 0C1193 173 1092 316 913 438C732 544 549 570 358 542C198 511 82 481 0 447Z"/>
+<path fill="url(#g)" d="M0 447C82 481 198 511 358 542C549 570 732 544 913 438C731 551 548 580 355 555C195 523 78 500 0 480Z"/>
+<g fill="none" stroke="url(#l)"><path stroke-width="2" d="M0 420C85 467 203 501 360 524C549 552 729 534 903 424C1085 309 1187 170 1158 0"/><path stroke-width="1" d="M0 447C82 481 198 511 358 542C549 570 732 544 913 438"/><path opacity=".6" d="M0 480C78 500 195 523 355 555C548 580 731 551 913 438"/></g></svg>
