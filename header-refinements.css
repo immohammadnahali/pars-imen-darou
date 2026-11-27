@@ -1,0 +1,55 @@
+/* Header refinement explicitly requested by the user; V3.3 remains unchanged. */
+.pid.pid {--pid-header-h:72px;}
+.pid .pid-header .pid-brand {width:228px;flex-basis:228px;min-width:0;}
+.pid .pid-header .pid-brand-logo {transform:none;width:100%;}
+.pid .pid-header .pid-brand-logo a {display:flex;align-items:center;width:228px;height:64px;}
+.pid .pid-header .pid-brand-logo a::before,
+.pid .pid-header .pid-brand-logo a::after {content:none;display:none;}
+.pid .pid-header .pid-brand-logo img {
+ opacity:1;width:100%;height:100%;aspect-ratio:246 / 68;
+ object-fit:contain;object-position:center;display:block;
+}
+@media(max-width:1100px) {
+ .pid .pid-header .pid-brand {width:186px;flex-basis:186px;}
+ .pid .pid-header .pid-brand-logo a {width:186px;height:58px;}
+}
+@media(max-width:800px) {
+ .pid.pid {--pid-header-h:70px;}
+ .pid .pid-header .pid-brand {width:172px;flex-basis:172px;}
+ .pid .pid-header .pid-brand-logo a {width:172px;height:54px;}
+}
+@media(max-width:600px) {
+ .pid.pid {--pid-header-h:66px;}
+ .pid .pid-header .pid-brand {width:154px;flex-basis:154px;}
+ .pid .pid-header .pid-brand-logo a {width:154px;height:48px;}
+}
+
+/* Slightly smaller artwork, preserving navigation and header geometry. */
+.pid .pid-header .pid-brand-logo img {transform:scale(.92);transform-origin:center;}
+
+/* Give hover feedback time to settle; brief gaps must not flash Home. */
+.pid .pid-header .pid-navigation nav a::after {
+ transition:opacity 380ms ease,transform 460ms cubic-bezier(.22,.61,.36,1);
+ transition-delay:120ms;
+}
+.pid .pid-header .pid-navigation nav a:first-child::after {
+ transition-delay:420ms;
+}
+.pid .pid-header .pid-navigation nav a:is(:hover,:focus-visible)::after {
+ transition-delay:100ms;
+}
+.pid .pid-header .pid-navigation nav:has(a:not(:first-child):is(:hover,:focus-visible)) a:first-child::after {
+ transition-delay:0ms;
+}
+.pid .pid-header .pid-navigation nav a:focus-visible::after {transition-delay:0ms;}
+
+/* Follow the existing curved artwork rather than adding a rectangular shadow. */
+.pid .pid-header::before {
+ filter:drop-shadow(0 6px 9px #174c6424) drop-shadow(0 1px 3px #b3eddd80);
+}
+.pid .pid-header .pid-brand-logo img {
+ filter:drop-shadow(0 0 7px #c5efdf5c);
+}
+@media(prefers-reduced-motion:reduce) {
+ .pid .pid-header .pid-navigation nav a::after {transition:none;transition-delay:0ms;}
+}

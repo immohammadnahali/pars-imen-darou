@@ -1,0 +1,18 @@
+Tool: built-in image_gen. All five images are illustrative assets created for this website.
+These do not document the company's own facilities, staff, products, or clinical research.
+PNG masters are retained in the generation tool output directory. Optimized WebP copies are included here.
+
+hero.webp
+Prompt: Photorealistic premium editorial photograph for a botanical veterinary research website. Wide landscape 3:2. Closeup of blue nitrile-gloved scientist hand with precision pipette over a clear petri dish containing fresh green medicinal leaves on glass lab worktop. Out of focus microscope, sunlit green botanical laboratory. Teal blue green and white palette. No words, labels, logos or overlays.
+
+purpose.webp
+Prompt: Wide landscape editorial photograph, healthy black and white dairy cows grazing in lush green meadow with blue distant mountains and bright clear sky, serene sustainable agricultural environment, panoramic photographic composition, natural realistic daylight. No text, graphics or logos.
+
+botanical.webp
+Prompt: Premium realistic macro editorial photograph of a single beautiful fresh green medicinal leaf with clear dew droplets, large leaf diagonally across the frame, soft luminous pale green botanical garden bokeh background, horizontal landscape composition, realistic natural daylight, clean photographic detail. No text, graphics or logos.
+
+research.webp
+Prompt: Wide photorealistic editorial photograph of a modern microscope beside clear glass vials containing green botanical extracts and green medicinal leaves on a bright clean research laboratory bench. Microscope to left-center, petri dish and leaves at right foreground. Green blue daylight tones. No labels, words, graphics or logos.
+
+team.webp
+Prompt: Wide editorial photograph of a diverse professional team of three veterinary laboratory scientists in white lab coats collaborating over botanical samples at a bright clean modern laboratory workbench. Candid discussion, hands examining clear sample tray, green leaves and glassware, no patient, no animal experiments, cool blue and green natural daylight. No text or logos. Landscape 3:2.

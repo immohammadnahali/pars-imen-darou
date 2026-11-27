@@ -1,0 +1,37 @@
+[
+  {
+    "name": "آنتی بیوفین",
+    "image": "product-antibiofin.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "آنزوفین",
+    "image": "product-anzofin.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "ایمونوفین",
+    "image": "product-immunofin.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "ایمونوفین پلاس",
+    "image": "product-immunofin-plus.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "برونکوفین",
+    "image": "product-broncofin.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "برونکوفین پلاس",
+    "image": "product-broncofin-plus.webp",
+    "category": "poultry"
+  },
+  {
+    "name": "بیوهربال طیور",
+    "image": "product-bioherbal-poultry.webp",
+    "category": "poultry"
+  }
+]

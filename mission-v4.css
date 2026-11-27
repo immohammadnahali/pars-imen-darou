@@ -1,0 +1,61 @@
+.pid .pid-mission-v4 {width:calc(100% - 90px);max-width:1791px;margin:18px auto 38px;display:grid;grid-template-columns:34% 26% 36%;gap:2%;direction:ltr;align-items:stretch;background:linear-gradient(110deg,#f8fcfa80,#f4faf880);scroll-margin-top:90px;}
+.pid .pid-mission-v4 * {box-sizing:border-box;}
+.pid .pid-mission-v4 .mission-photo {position:relative;min-width:0;height:225px;overflow:hidden;border-radius:26px;}
+.pid .pid-mission-v4 .mission-photo img {width:100%;height:100%;object-fit:cover;object-position:45% 52%;}
+.pid .pid-mission-v4 .mission-photo svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.pid .pid-mission-v4 .mission-copy {direction:rtl;padding:12px 30px 12px 10px;background:#f8fbfa9c;border-right:2px solid #d8e9e8;border-radius:0 0 24px 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;}
+.pid .pid-mission-v4 .mission-label {font-size:15px;color:#318c70;font-weight:700;}
+.pid .pid-mission-v4 .mission-label::before {content:"";display:inline-block;width:24px;height:2px;background:#318c70;margin-left:10px;vertical-align:middle;}
+.pid .pid-mission-v4 h2 {font-size:24px;line-height:1.55;color:#15526b;font-weight:800;}
+.pid .pid-mission-v4 .mission-description {font-size:13px;line-height:1.9;color:#456d7d;max-width:340px;}
+.pid .pid-mission-v4 .mission-more {color:#2e9175;font-size:15px;font-weight:700;margin-top:auto;display:flex;gap:14px;align-items:center;}
+.pid .pid-mission-v4 .mission-card {direction:rtl;min-width:0;padding:18px 25px 22px;border-radius:24px;background:linear-gradient(135deg,#f8fbfae8,#eff7f4b0);}
+.pid .pid-mission-v4 h3 {font-size:17px;color:#24556c;padding-bottom:18px;border-bottom:1px solid #e1ece9;}
+.pid .pid-mission-v4 .mission-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;}
+.pid .pid-mission-v4 .mission-stat {display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;text-align:center;min-width:0;border-left:1px solid #d6e8e4;transition:background-color .22s ease,box-shadow .22s ease,transform .22s ease;}
+.pid .pid-mission-v4 .mission-stat:last-child {border-left:0;}
+.pid .pid-mission-v4 .mission-stat svg {width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;color:#268e78;transition:color .22s ease;}
+.pid .pid-mission-v4 .mission-stat:nth-child(odd) svg {color:#24759a;}
+.pid .pid-mission-v4 .mission-stat strong {font-size:24px;line-height:1.4;color:#15526b;}
+.pid .pid-mission-v4 .mission-stat span {font-size:13px;color:#456d7d;line-height:1.7;}
+@media(hover:hover) and (pointer:fine) {
+ .pid .pid-mission-v4 .mission-stat:hover {background:#e0f1e980;box-shadow:0 3px 8px #377c7310;transform:translateY(-2px);}
+ .pid .pid-mission-v4 .mission-stat:hover svg {color:#087b62;}
+}
+@media(max-width:1500px) and (min-width:1101px) {
+ .pid .pid-mission-v4 {width:94%;grid-template-columns:33% 28% 35%;}
+ .pid .pid-mission-v4 .mission-copy {padding-right:18px;}
+ .pid .pid-mission-v4 h2 {font-size:20px;}
+ .pid .pid-mission-v4 .mission-card {padding:18px 12px;}
+ .pid .pid-mission-v4 .mission-stat {padding:0 4px;}
+ .pid .pid-mission-v4 .mission-stat span {font-size:11px;}
+}
+@media(max-width:1100px) {
+ .pid .pid-mission-v4 {width:92%;grid-template-columns:1fr 1fr;gap:20px;}
+ .pid .pid-mission-v4 .mission-card {grid-column:1/-1;}
+ .pid .pid-mission-v4 h2 {font-size:22px;}
+}
+@media(max-width:600px) {
+ .pid .pid-mission-v4 {grid-template-columns:minmax(0,1fr);gap:16px;}
+ .pid .pid-mission-v4 .mission-photo {height:190px;}
+ .pid .pid-mission-v4 .mission-copy {padding:18px;gap:12px;}
+ .pid .pid-mission-v4 .mission-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;}
+ .pid .pid-mission-v4 .mission-stat:nth-child(2) {border-left:0;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .pid .pid-mission-v4 .mission-stat,.pid .pid-mission-v4 .mission-stat svg {transition:none;}
+ .pid .pid-mission-v4 .mission-stat:hover {transform:none;}
+}
+.pid .pid-mission-v4 {max-width:1580px;width:84%;border-radius:24px;background:transparent;}
+.pid .pid-mission-v4 .mission-photo {height:200px;border-radius:26px;}
+.pid .pid-mission-v4 .mission-copy {border-radius:24px;border-right:0;padding:12px 22px;gap:7px;}
+.pid .pid-mission-v4 h2 {font-size:21px;line-height:1.55;}
+.pid .pid-mission-v4 .mission-description {font-size:12px;line-height:1.8;}
+.pid .pid-mission-v4 .mission-card {border-radius:26px;padding:16px 18px;}
+.pid .pid-mission-v4 h3 {font-size:16px;padding-bottom:12px;}
+.pid .pid-mission-v4 .mission-stats {margin-top:14px;}
+.pid .pid-mission-v4 .mission-stat svg {width:34px;height:34px;}
+.pid .pid-mission-v4 .mission-stat strong {font-size:22px;}
+@media(max-width:1100px) {.pid .pid-mission-v4 {width:92%;}}
+
+@media(max-width:600px) {.pid .pid-mission-v4 .mission-photo {height:180px;}.pid .pid-mission-v4 h2 {font-size:20px;}}

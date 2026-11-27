@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+<defs>
+<linearGradient id="green" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#55efb3"/><stop offset=".35" stop-color="#0cae83"/><stop offset="1" stop-color="#064654"/></linearGradient>
+<linearGradient id="blue" x1=".25" y1="0" x2=".4" y2="1"><stop stop-color="#b4f4ff"/><stop offset=".2" stop-color="#20b3da"/><stop offset=".65" stop-color="#06415f"/><stop offset="1" stop-color="#042d3d"/></linearGradient>
+<linearGradient id="teal" x1=".6" y1="0" x2=".8" y2="1"><stop stop-color="#c1fff0"/><stop offset=".2" stop-color="#38b6b5"/><stop offset=".4" stop-color="#07505d"/><stop offset="1" stop-color="#032f3c"/></linearGradient>
+<linearGradient id="shine"><stop stop-color="#70d9d1" stop-opacity=".05"/><stop offset=".5" stop-color="#e4ffff"/><stop offset="1" stop-color="#3cbca4" stop-opacity=".2"/></linearGradient>
+<filter id="glow" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+<linearGradient id="edge"><stop stop-color="#8fffd5" stop-opacity=".25"/><stop offset=".28" stop-color="#c9ffff"/><stop offset=".56" stop-color="#50cce9" stop-opacity=".4"/><stop offset=".82" stop-color="#d1fff4"/><stop offset="1" stop-color="#76e5e2" stop-opacity=".3"/></linearGradient>
+</defs>
+<path d="M0 28C92 26 121 121 350 130S678 180 902 192H0Z" fill="url(#green)"/>
+<path d="M0 28C92 26 121 121 350 130" fill="none" stroke="#8ae7bd" stroke-width="2" stroke-opacity=".7"/>
+<path d="M0 149C202 117 275 62 454 100S783 184 1009 140S1270 124 1440 166V200H0Z" fill="url(#blue)"/>
+<path d="M0 149C202 117 275 62 454 100S783 184 1009 140S1270 124 1440 166" fill="none" stroke="url(#shine)" stroke-width="2"/>
+<path d="M0 177C250 111 502 233 780 155S1151 81 1440 121V200H0Z" fill="url(#teal)"/>
+<path d="M0 177C250 111 502 233 780 155S1151 81 1440 121" fill="none" stroke="url(#shine)" stroke-width="2"/>
+<path d="M0 190C230 139 419 202 650 186S1020 142 1440 185V200H0Z" fill="#052c3d" opacity=".55"/>
+<g fill="none" stroke="url(#edge)" stroke-width="6" filter="url(#glow)" opacity=".75"><path d="M0 149C202 117 275 62 454 100S783 184 1009 140S1270 124 1440 166"/><path d="M0 177C250 111 502 233 780 155S1151 81 1440 121"/></g>
+<g fill="none" stroke="url(#edge)" stroke-width="1.6"><path d="M0 149C202 117 275 62 454 100S783 184 1009 140S1270 124 1440 166"/><path d="M0 177C250 111 502 233 780 155S1151 81 1440 121"/></g>
+</svg>

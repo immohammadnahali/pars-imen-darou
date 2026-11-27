@@ -1,0 +1,46 @@
+/* Separate image aperture and immutable transparent foreground frame. */
+.pid > #pid-purpose {
+ background-image:linear-gradient(to bottom,#eff9f8 0%,#eff9f8 calc(100vw * .35),#eff9f800 calc(100vw * .40)),url('assets/purpose-reference/background-hq.png');
+}
+.pid #pid-purpose .purpose-slide-layer,
+.pid #pid-purpose .purpose-independent-frame {
+ position:absolute;left:18%;right:auto;top:0;bottom:auto;width:82%;height:auto;aspect-ratio:1195/550;
+}
+.pid #pid-purpose .purpose-independent-frame {
+ z-index:1;pointer-events:none;
+ background:url('assets/purpose-reference/eco-frame.png') left top/100% auto no-repeat;
+}
+.pid #pid-purpose .purpose-slide-layer {
+ z-index:0;mask:none;-webkit-mask:none;
+ clip-path:polygon(13% 78%,20% 70%,25% 56%,31% 38%,40% 23%,51% 13%,64% 9%,77% 12%,88% 22%,94% 37%,96% 53%,95% 66%,90% 79%,81% 87%,66% 90%,51% 85%,39% 79%,28% 73%,20% 74%);
+ background-size:cover;background-position:center;background-color:#86af5b;
+}
+.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {
+ background-image:url('assets/purpose-reference/background-hq.png');
+ background-size:215.86% 282.55%;background-position:80.5% 23.9%;
+}
+.pid #pid-purpose .purpose-slide-layer[data-slide="1"] {background-image:url('assets/purpose.webp');background-size:cover;background-position:center;}
+.pid #pid-purpose .purpose-slide-layer[data-slide="2"] {background-image:url('assets/livestock.jpg');background-size:cover;background-position:center;}
+.pid #pid-purpose .pid-purpose-main,.pid #pid-purpose .pid-values {z-index:2;}
+@media(max-width:900px){
+ .pid #pid-purpose .purpose-slide-layer,.pid #pid-purpose .purpose-independent-frame {left:0;width:100%;height:auto;aspect-ratio:1195/550;}
+ .pid #pid-purpose .pid-organic-photo {visibility:hidden;}
+}
+
+.pid #pid-purpose .purpose-slide-layer {clip-path:none;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201195%20550%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M210%20410C300%20370%20315%20290%20410%20200C540%2070%20720%2040%20850%2070C1040%2090%201140%20170%201145%20290C1140%20360%201110%20420%201050%20448C950%20490%20770%20490%20630%20470C500%20450%20420%20405%20320%20399C280%20396%20250%20401%20210%20410Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201195%20550%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M210%20410C300%20370%20315%20290%20410%20200C540%2070%20720%2040%20850%2070C1040%2090%201140%20170%201145%20290C1140%20360%201110%20420%201050%20448C950%20490%20770%20490%20630%20470C500%20450%20420%20405%20320%20399C280%20396%20250%20401%20210%20410Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;}
+
+/* Smaller shared frame geometry; natural image proportions. */
+.pid #pid-purpose .purpose-slide-layer,
+.pid #pid-purpose .purpose-independent-frame {left:26%;width:74%;}
+.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-size:215.86% auto;background-position:80.5% 23.9%;}
+.pid #pid-purpose .purpose-slide-layer[data-slide="1"],
+.pid #pid-purpose .purpose-slide-layer[data-slide="2"] {background-size:contain;background-position:right center;background-repeat:no-repeat;background-color:#e6f3ed;}
+.pid #pid-purpose .pid-values {transform:translateY(max(70px,calc((100vw - 1384px) * .1 + 70px)));}
+@media(max-width:900px){
+.pid #pid-purpose .purpose-slide-layer,.pid #pid-purpose .purpose-independent-frame {left:8%;width:92%;}
+.pid #pid-purpose .pid-values {transform:translateY(52px);}
+}
+
+/* All slides are photographs, independently scaled with their natural ratio. */
+.pid #pid-purpose .purpose-slide-layer[data-slide] {background-size:cover;background-position:center;background-repeat:no-repeat;}
+.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-image:url('assets/purpose-reference/meadow-panorama.png');}

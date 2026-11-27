@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 340" fill="none">
+ <defs><linearGradient id="a"><stop stop-color="#45b99c"/><stop offset="1" stop-color="#1e91bd"/></linearGradient></defs>
+ <g stroke="url(#a)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m110 124 48-27 48 27v55l-48 28-48-28Zm96 0 48-27 48 27v55l-48 28-48-28m96-55 48-27 48 27v55l-48 28-48-28M158 97V53l38-24m58 68V53l-34-22m178 93 38-23m-38 78 38 23M158 207v47l-39 24m135-71v47l37 24m-181-99-42 24m42-79L68 99"/>
+  <path d="m119 131 39-23m39 24v39m-77 2 38 23m58-65 38-23m39 24v39m-77 2 38 23m58-65 38-23m39 24v39m-77 2 38 23" stroke-width="1.5"/>
+ </g>
+ <g fill="url(#a)"><circle cx="110" cy="124" r="6"/><circle cx="158" cy="97" r="6"/><circle cx="206" cy="124" r="6"/><circle cx="206" cy="179" r="6"/><circle cx="158" cy="207" r="6"/><circle cx="110" cy="179" r="6"/><circle cx="254" cy="97" r="6"/><circle cx="302" cy="124" r="6"/><circle cx="302" cy="179" r="6"/><circle cx="254" cy="207" r="6"/><circle cx="350" cy="97" r="6"/><circle cx="398" cy="124" r="6"/><circle cx="398" cy="179" r="6"/><circle cx="350" cy="207" r="6"/></g>
+ <g fill="#258da4" font-family="Arial,sans-serif" font-size="21"><text x="37" y="106">HO</text><text x="38" y="218">OH</text><text x="190" y="30">O</text><text x="422" y="104">OH</text><text x="422" y="220">O</text><text x="88" y="298">HO</text><text x="285" y="300">OH</text></g>
+</svg>

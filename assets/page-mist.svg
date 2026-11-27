@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+<defs>
+ <filter id="mist" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="27"/></filter>
+ <filter id="veil" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="3" seed="17" stitchTiles="stitch"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 .30  0 0 0 0 .65  0 0 0 0 .67  .18 0 0 0 -.035"/>
+ </filter>
+ <linearGradient id="wash"><stop stop-color="#b8e9d5" stop-opacity=".46"/><stop offset=".35" stop-color="#d8f1ef" stop-opacity=".14"/><stop offset=".7" stop-color="#8dcacb" stop-opacity=".29"/><stop offset="1" stop-color="#ceeaf5" stop-opacity=".13"/></linearGradient>
+ <radialGradient id="cloud"><stop stop-color="#b6dce5" stop-opacity=".34"/><stop offset="1" stop-color="#e7f6f8" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="1320" cy="545" rx="360" ry="300" fill="url(#cloud)"/>
+<g filter="url(#mist)">
+ <path d="M-90 760C80 686 164 856 362 798S670 861 839 817S1118 672 1264 735S1515 695 1690 785L1690 898C1444 804 1340 893 1163 820S931 927 743 888S489 886 304 863S57 830-90 856Z" fill="url(#wash)"/>
+ <path d="M910 340C1018 234 1110 382 1251 297S1484 400 1650 288" fill="none" stroke="#b1dee0" stroke-width="66" opacity=".16"/>
+</g>
+<g fill="none" stroke-linecap="round" filter="url(#veil)">
+ <path d="M-50 802C94 760 132 832 252 804S441 866 586 838S802 887 925 837S1135 776 1254 802S1466 765 1650 811" stroke="#fff" stroke-width="18" opacity=".68"/>
+ <path d="M1080 827C1151 803 1188 765 1255 795S1384 816 1449 790" stroke="#87cbb6" stroke-width="12" opacity=".27"/>
+</g>
+<rect width="1600" height="1000" filter="url(#grain)" opacity=".7"/>
+</svg>
