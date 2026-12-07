@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" color="#156392" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="leaf" x2=".9" y2=".8"><stop stop-color="#b4e877"/><stop offset="1" stop-color="#20a68c"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="52" r="72" fill="white" opacity=".36"/>
+  <path d="M0 75Q80 104 200 66T400 42M0 79Q90 109 200 70T400 48" fill="none" stroke="currentColor" opacity=".15"/>
+  <g fill="none" stroke="currentColor" stroke-width="3.6"><path d="M8 56h67l11-14 11 28 13-48 10 34h33m7-36v23a23 23 0 0 0 46 0V20m-46 0h9m37 0h-9m-14 46c0 32 61 31 61-4V45"/><circle cx="244" cy="34" r="12" fill="white"/><circle cx="244" cy="34" r="5" fill="currentColor"/></g><g fill="currentColor" transform="translate(300 48) rotate(14)"><ellipse rx="6" ry="9" cx="-18" cy="-5"/><ellipse rx="6" ry="9" cx="-6" cy="-16"/><ellipse rx="6" ry="9" cx="8" cy="-16"/><ellipse rx="6" ry="9" cx="20" cy="-5"/><path d="M-15 17Q-22 10-5 0Q1-5 7 0Q22 10 16 17C11 22 4 15 0 16S-11 22-15 17"/></g>
+</svg>

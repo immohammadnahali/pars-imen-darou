@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" color="#08736c" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="leaf" x2=".9" y2=".8"><stop stop-color="#b4e877"/><stop offset="1" stop-color="#20a68c"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="52" r="72" fill="white" opacity=".36"/>
+  <path d="M0 75Q80 104 200 66T400 42M0 79Q90 109 200 70T400 48" fill="none" stroke="currentColor" opacity=".15"/>
+  <g transform="translate(120 58) scale(.9)"><g stroke="#137e71" stroke-width="2"><path d="M0 32Q-4 3 14-33M3 10l-21-18M6-5l20-12" fill="none"/><path fill="url(#leaf)" d="M3 13Q-22 11-30-18Q-2-17 3 13M6-4Q7-27 38-24Q31-4 6-4M10-19Q-8-28 7-43Q19-38 10-19M0 26Q5 4 32 7Q20 28 0 26"/></g></g><g transform="translate(208 37)"><g stroke="currentColor" stroke-width="2.2" fill="none"><path d="M0 0l19-11 19 11v22L19 33 0 22Zm38 0 19-11L76 0v22L57 33 38 22M6 4l13-8m0 30L6 18m45 6 17-8M0 0l-16-9m92 31 16 9M19 33v13"/><g fill="#fff"><circle cx="-16" cy="-9" r="4"/><circle cx="92" cy="31" r="4"/><circle cx="19" cy="46" r="4"/></g></g></g><path d="M12 74h40l8-15 6 15h19M314 74h14l8-38 6 38h36" fill="none" stroke="currentColor" opacity=".48" stroke-width="2"/>
+</svg>
