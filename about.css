@@ -1,4 +1,4 @@
-.pid{overflow:clip}.pid .pid-navigation nav a[href="about.html"]{color:var(--pid-green);font-weight:800}.pid .pid-navigation nav a[href="about.html"]:after{width:100%}.pid .pid-navigation nav.is-open{display:flex}
+.pid{overflow:clip}.pid .pid-navigation nav a[aria-current="page"]{color:var(--pid-green);font-weight:800}.pid .pid-navigation nav a[aria-current="page"]:after{width:100%}.pid .pid-navigation nav.is-open{display:flex}
 .about-hero,.about-mission,.about-organization,.about-team{position:relative;isolation:isolate}.about-hero{padding:80px 0 95px;background:radial-gradient(circle at 75% 30%,#d8f6ea 0,transparent 42%),linear-gradient(130deg,#f5fcfa,#eaf7f7)}.about-hero:after,.about-organization:after{content:"";position:absolute;inset:auto 0 0;height:65px;background:url('assets/articles-waves.svg') center bottom/100% 100% no-repeat;z-index:-1}.about-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:6%;align-items:center}.about-kicker{color:#087c45;font-size:14px;font-weight:800;margin:0 0 14px!important}.about-hero h1{font-size:clamp(34px,3.8vw,54px);line-height:1.55;color:#124d91;max-width:620px}.about-hero-copy>p:not(.about-kicker),.about-mission p:not(.about-kicker){font-size:17px;line-height:2;max-width:620px;margin:20px 0 28px}.about-button{display:inline-flex;align-items:center;gap:20px;min-height:48px;padding:8px 26px;background:#087c45;color:#fff!important;border-radius:50px;font-weight:700;box-shadow:0 10px 24px #087c4529}.about-button:hover{background:#056236}.about-hero-art{position:relative;padding:14px;background:linear-gradient(145deg,#058e6d,#1599d0,#bceee1);border-radius:52% 18% 44% 15%/20% 44% 20% 50%;box-shadow:0 20px 45px #1f8c9630}.about-hero-art img{height:420px;object-fit:cover;border-radius:inherit}.about-mission{padding:95px 0;background:#f3faf9}.about-mission-grid{display:grid;grid-template-columns:.75fr 1fr;gap:8%;align-items:center}.about-mission-image{padding:8px;background:linear-gradient(145deg,#0b8d70,#3abacb,#e7fffb);border-radius:20px 46% 22px 22px;overflow:hidden}.about-mission-image img{height:310px;object-fit:cover;border-radius:18px 45% 18px 18px}.about-mission h2,.about-organization h2,.about-team h2{color:#124d91;font-size:clamp(28px,2.7vw,40px);line-height:1.5}.about-organization{padding:85px 0 120px;background:#eff9f8}.about-section-lead{margin:8px 0 30px!important}.about-paths{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}.about-paths a{display:grid;grid-template-columns:150px 1fr;min-height:190px;overflow:hidden;border:1px solid #fff;border-radius:28px;background:#ffffffc9;box-shadow:0 15px 32px #1b6c7615}.about-paths img{height:100%;object-fit:cover}.about-paths span{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:7px}.about-paths strong{color:#124d91;font-size:21px}.about-paths small{font-size:14px;line-height:1.8}.about-paths em{color:#087c45;font-style:normal;font-weight:700;font-size:14px}.about-team{padding:80px 0;background:#f6fbfa}.about-team-staff{background:#eaf7f6}.about-team-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:32px}.about-team-heading p:not(.about-kicker){margin-top:8px}.about-team-heading>a{color:#087c45;font-weight:700;white-space:nowrap}.about-people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.about-person{overflow:hidden;background:#ffffffd9;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 30px #125b6414}.about-person-photo{height:250px;background:#dcefeb}.about-person-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}.about-person-copy{min-height:118px;padding:20px 22px}.about-person h3{color:#124d91;font-size:18px;line-height:1.5}.about-person p{font-size:14px;line-height:1.7;margin-top:8px}.pid a:focus-visible,.pid button:focus-visible{outline:3px solid #124d91;outline-offset:4px}
 @media(max-width:900px){.about-hero-grid,.about-mission-grid{grid-template-columns:1fr}.about-hero-art{grid-row:1;max-width:650px}.about-people{grid-template-columns:repeat(3,minmax(0,1fr))}.about-hero{padding-top:35px}.about-mission{padding:65px 0}}
 @media(max-width:600px){.about-hero{padding:20px 0 80px}.about-hero-grid{gap:34px}.about-hero-art{padding:7px}.about-hero-art img{height:245px}.about-hero h1{font-size:32px}.about-hero-copy>p:not(.about-kicker),.about-mission p:not(.about-kicker){font-size:15px}.about-mission{padding:60px 0}.about-mission-image img{height:230px}.about-organization,.about-team{padding-top:60px}.about-paths{grid-template-columns:1fr}.about-paths a{grid-template-columns:105px 1fr;min-height:160px}.about-paths span{padding:15px}.about-paths strong{font-size:18px}.about-paths small{font-size:12px}.about-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.about-person-photo{height:175px}.about-person-copy{padding:14px;min-height:112px}.about-person h3{font-size:15px}.about-person p{font-size:12px}.about-team-heading{display:block}.about-team-heading>a{display:inline-block;margin-top:15px;white-space:normal}}
@@ -21,8 +21,8 @@
 .pid .pid-header{z-index:50}
 .pid .pid-header .pid-navigation nav a:first-child:not(:hover):not(:focus-visible){color:#21485b}
 .pid .pid-header .pid-navigation nav a:first-child:not(:hover):not(:focus-visible)::after{opacity:0;transform:scaleX(0)}
-.pid .pid-header .pid-navigation nav a[href="about.html"]{color:#087c45}
-.pid .pid-header .pid-navigation nav a[href="about.html"]::after{opacity:1;transform:scaleX(1)}
+.pid .pid-header .pid-navigation nav a[aria-current="page"]{color:#087c45}
+.pid .pid-header .pid-navigation nav a[aria-current="page"]::after{opacity:1;transform:scaleX(1)}
 .about-page .about-hero{padding:24px 0 44px}
 .about-page .about-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4%}
 .about-page .about-hero-art{padding:10px;border-radius:44% 17% 39% 20%/22% 42% 23% 46%;background:linear-gradient(125deg,#0076bd 0%,#03b8e4 31%,#7df1e6 50%,#00aa71 72%,#08c441 100%);box-shadow:0 12px 30px #009dba33,0 0 20px #4bded766,inset 0 0 0 2px #ffffffb3}
@@ -165,7 +165,7 @@
 .research-page .people-hero{padding-block:24px 48px}
 .research-page .research-overview{padding-top:22px}
 .research-page .research-overview:before{
-  background:url('assets/products-molecules-hq.png') left top/ min(62%,720px) auto no-repeat,
+  background:url('assets/products-molecules-hq.webp') left top/ min(62%,720px) auto no-repeat,
     url('assets/articles-chemistry.svg') right bottom/240px auto no-repeat;
   opacity:.22
 }
@@ -209,7 +209,7 @@
   background:radial-gradient(ellipse at 12% 0%,#1d6773,#092e45 72%)
 }
 .research-page .research-innovations:before{
-  z-index:-1;background:url('assets/products-molecules-hq.png') left top/min(60%,680px) auto no-repeat;opacity:.27
+  z-index:-1;background:url('assets/products-molecules-hq.webp') left top/min(60%,680px) auto no-repeat;opacity:.27
 }
 .research-page .research-innovations>.pid-wrap>h2{color:#f5ffff}
 .research-page .research-innovations>.pid-wrap>p{color:#d9f6f7}
@@ -414,3 +414,18 @@
 }
 .pid .research-back-top:is(:hover,:focus-visible){background:#e8ffff}
 @media(prefers-reduced-motion:no-preference){html:has(.research-page){scroll-behavior:smooth}}
+
+.research-page .research-profile {
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease!important;
+}
+.research-page .research-content { transition:background .5s ease; }
+.innovation-symbol {
+  width:64px;height:64px;display:grid;place-items:center;margin-bottom:20px;
+  border:1px solid #fff9;border-radius:20px;
+  background:linear-gradient(140deg,#164b78,#007b75);
+  color:#e4fff5;box-shadow:inset 0 2px 3px #ffffff57,0 8px 18px #073d4933;
+}
+.innovation-symbol svg { width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round; }
+@media(prefers-reduced-motion:reduce) {
+  .research-page .research-profile,.research-page .research-content { transition:none!important; }
+}

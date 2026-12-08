@@ -59,3 +59,106 @@
 @media(max-width:1100px) {.pid .pid-mission-v4 {width:92%;}}
 
 @media(max-width:600px) {.pid .pid-mission-v4 .mission-photo {height:180px;}.pid .pid-mission-v4 h2 {font-size:20px;}}
+
+/* A compact engraved glass panel, balanced with the mission alongside it. */
+.pid .pid-mission-v4 {align-items:center;}
+.pid .pid-mission-v4 .mission-copy {align-self:center;}
+.pid .pid-mission-v4 .mission-card {
+ position:relative;isolation:isolate;overflow:hidden;padding:18px 20px;
+ border:1px solid #fff;border-radius:26px;
+ background:linear-gradient(130deg,#fafefef2,#e3f7f1bc 65%,#cde9ef9c);
+ box-shadow:inset 0 2px 3px #fff,inset 0 -1px 3px #65b5b547,0 12px 26px #17617a18;
+}
+.pid .pid-mission-v4 .mission-card:after {
+ content:"";position:absolute;inset:auto -12% -40px;height:80px;border:1px solid #fff9;border-radius:50%;
+ background:linear-gradient(110deg,#26b08f12,#20a8c21f);z-index:-1;transform:rotate(-8deg);
+}
+.pid .pid-mission-v4 .mission-card h3 {font-size:18px;margin:0;padding:0 0 10px;color:#124d79;border-color:#1c8b9624;}
+.pid .pid-mission-v4 .mission-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:14px;}
+.pid .pid-mission-v4 .mission-stat {
+ display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;
+ gap:2px 9px;padding:0;border:0;text-align:right;align-items:center;
+}
+.pid .pid-mission-v4 .mission-stat svg {
+ grid-row:1/3;width:27px;height:27px;color:#087c70;stroke-width:1.35;
+}
+.pid .pid-mission-v4 .mission-stat strong {font-size:13px;line-height:1.9;color:#164f73;white-space:normal;}
+.pid .pid-mission-v4 .mission-stat span {font-size:10px;line-height:1.85;color:#466d78;}
+.pid .pid-mission-v4 .mission-more {font-size:13px;margin-top:8px;min-height:36px;}
+.pid .pid-mission-v4 .mission-more:hover {color:#124d91;}
+@media(max-width:600px) {
+ .pid .pid-mission-v4 .mission-card {padding:18px 14px;}
+ .pid .pid-mission-v4 .mission-stats {gap:18px 12px;}
+ .pid .pid-mission-v4 .mission-stat {grid-template-columns:24px minmax(0,1fr);gap:3px 6px;}
+ .pid .pid-mission-v4 .mission-stat svg {width:23px;height:23px;}
+ .pid .pid-mission-v4 .mission-stat strong {font-size:12px;}
+}
+
+/* The mission and photograph share the same liquid-glass edge and proportions. */
+.pid .pid-mission-v4 {align-items:stretch;}
+.pid .pid-mission-v4 .mission-copy {
+ align-self:stretch;border:1px solid #fff;
+ background:linear-gradient(130deg,#fafefef2,#e3f7f1bc 65%,#cde9ef9c);
+ box-shadow:inset 0 2px 3px #fff,inset 0 -1px 3px #65b5b547,0 12px 26px #17617a18;
+ backdrop-filter:blur(18px) saturate(130%);
+ -webkit-backdrop-filter:blur(18px) saturate(130%);
+ padding:18px 22px;
+}
+.pid .pid-mission-v4 .mission-photo {
+ height:auto;min-height:200px;border:1px solid #fff;padding:6px;
+ background:linear-gradient(135deg,#ffffffdf,#bcebe6b3);
+ box-shadow:inset 0 2px 3px #fff,0 12px 26px #17617a22;
+}
+.pid .pid-mission-v4 .mission-photo img {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:20px;}
+.pid .pid-mission-v4 .mission-photo:after {
+ content:"";position:absolute;inset:6px;border-radius:20px;pointer-events:none;
+ background:linear-gradient(135deg,#ffffff40,transparent 35%,transparent 75%,#caffee28);
+ box-shadow:inset 0 1px 2px #ffffffc9;
+}
+@media(max-width:600px) {
+ .pid .pid-mission-v4 .mission-photo {height:200px;}
+}
+
+/* Organic brand ribbon around the mission photograph. */
+.pid .pid-mission-v4 .mission-photo {
+ border-radius:48% 12% 35% 12% / 23% 28% 22% 30%;
+ border:1px solid #eaffff;
+ background:linear-gradient(140deg,#0b559f 3%,#19b8d5 30%,#e0fffc 49%,#10aa7a 68%,#08794f);
+ box-shadow:inset 0 2px 3px #ffffffc9,0 13px 25px #116b7c30;
+}
+.pid .pid-mission-v4 .mission-photo img {
+ inset:7px 8px 13px 14px;width:calc(100% - 22px);height:calc(100% - 20px);
+ border-radius:48% 12% 35% 12% / 23% 28% 22% 30%;
+}
+.pid .pid-mission-v4 .mission-photo svg {display:none;}
+.pid .pid-mission-v4 .mission-photo:after {
+ inset:5px 6px 11px 12px;
+ border-radius:48% 12% 35% 12% / 23% 28% 22% 30%;
+ border:1px solid #eaffffb8;
+ background:linear-gradient(135deg,#fff3,transparent 35%,transparent 75%,#caffee28);
+}
+.pid .pid-mission-v4 .mission-copy,
+.pid .pid-mission-v4 .mission-card {
+ border:1px solid #fff;
+ background:linear-gradient(135deg,#ffffffed,#faffffb8 50%,#c6eae4b8);
+ box-shadow:inset 0 2px 3px #fff,inset 0 -1px 3px #65b5b547,0 0 0 1px #348d9b29,0 16px 30px #1259692b;
+ backdrop-filter:blur(16px) saturate(130%);
+ -webkit-backdrop-filter:blur(16px) saturate(130%);
+}
+.pid .pid-mission-v4 .mission-description {color:#315d6c;}
+.pid .pid-mission-v4 .mission-stat span {color:#315d6c;}
+
+
+/* Sweeping crescent follows the company mark and the science illustration. */
+.pid .pid-mission-v4 .mission-photo {
+ overflow:visible;border:0;border-radius:0;padding:0;background:none;box-shadow:none;
+ filter:drop-shadow(0 10px 12px #106b7130);
+}
+.pid .pid-mission-v4 .mission-photo img {
+ inset:0;width:100%;height:100%;border-radius:0;
+ mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20310%22%3E%3Cpath%20d%3D%22M410%2020C230-26%2076%2016%2022%20107C-20%20177%2020%20251%20139%20279C266%20309%20460%20305%20570%20274Q596%20266%20596%20230L596%2062Q596%208%20554%2020C500%2034%20460%2030%20410%2020Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20310%22%3E%3Cpath%20d%3D%22M410%2020C230-26%2076%2016%2022%20107C-20%20177%2020%20251%20139%20279C266%20309%20460%20305%20570%20274Q596%20266%20596%20230L596%2062Q596%208%20554%2020C500%2034%20460%2030%20410%2020Z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;
+ object-position:60% center;
+}
+.pid .pid-mission-v4 .mission-photo svg {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.pid .pid-mission-v4 .mission-photo:after {content:none;}

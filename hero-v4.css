@@ -422,7 +422,7 @@
 /* Restore the shared cloud atmosphere; keep the supplied motifs as faint accents. */
 .pid > section.pid-hero.pid-hero::before {
  content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:url('assets/hero-botanical-enhanced.png') right bottom / min(620px,58vw) auto no-repeat;
+ background:url('assets/hero-botanical-enhanced.webp') right bottom / min(620px,58vw) auto no-repeat;
  opacity:.09;
  mask-image:linear-gradient(90deg,transparent 35%,#000 78%),linear-gradient(0deg,#000,transparent 85%);
  mask-composite:intersect;
@@ -436,7 +436,7 @@
 .pid .pid-hero .pid-hero-photo::after {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201177%20560%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%22.2%22%3E%3Cstop%20stop-color%3D%22%230051c7%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23009fe3%22/%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23c4fbff%22/%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%2354cfc2%22/%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22%230089dc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5ffff%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d5ffff%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%238edcdd%22%20stop-opacity%3D%22.85%22/%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23087c45%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2316a35d%22/%3E%3Cstop%20offset%3D%22.85%22%20stop-color%3D%22%239be4d4%22%20stop-opacity%3D%22.9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eeffff%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22l%22%3E%3Cstop%20stop-color%3D%22%23e6ffff%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23c0faff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20fill%3D%22url%28%23b%29%22%20d%3D%22M0%20420C85%20467%20203%20501%20360%20524C549%20552%20729%20534%20903%20424C1085%20309%201187%20170%201158%200L1162%200C1193%20173%201092%20316%20913%20438C732%20544%20549%20570%20358%20542C198%20511%2082%20481%200%20447Z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%20447C82%20481%20198%20511%20358%20542C549%20570%20732%20544%20913%20438C731%20551%20548%20580%20355%20555C195%20523%2078%20500%200%20480Z%22/%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23l%29%22%3E%3Cpath%20stroke-width%3D%222%22%20d%3D%22M0%20420C85%20467%20203%20501%20360%20524C549%20552%20729%20534%20903%20424C1085%20309%201187%20170%201158%200%22/%3E%3Cpath%20stroke-width%3D%221%22%20d%3D%22M0%20447C82%20481%20198%20511%20358%20542C549%20570%20732%20544%20913%20438%22/%3E%3Cpath%20opacity%3D%22.6%22%20d%3D%22M0%20480C78%20500%20195%20523%20355%20555C548%20580%20731%20551%20913%20438%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;}
 
 .pid > section.pid-hero.pid-hero::before {
- background:url('assets/hero-molecules-enhanced.png') center / cover no-repeat;
+ background:url('assets/hero-molecules-enhanced.webp') center / cover no-repeat;
  opacity:.24;mask-image:none;-webkit-mask-image:none;
 }
 @media(max-width:600px) {
@@ -446,7 +446,7 @@
 /* One continuous molecular field across Hero and its glass category row. */
 .pid > section.pid-hero.pid-hero::before {
  inset:0 0 calc(-1 * var(--hero-category-height,222px));
- background:url('assets/hero-molecules-enhanced.png') center / 100% 100% no-repeat;
+ background:url('assets/hero-molecules-enhanced.webp') center / 100% 100% no-repeat;
  opacity:.48;
 }
 .pid .pid-hero + .pid-categories {background:transparent;}
@@ -462,13 +462,13 @@
 .pid > section.pid-hero.pid-hero::after {
  content:"";display:block;position:absolute;pointer-events:none;z-index:-1;
  top:auto;bottom:4px;right:3%;left:auto;width:31%;height:100px;
- background:url('assets/hero-molecules-enhanced.png') right top / 240% auto no-repeat;
+ background:url('assets/hero-molecules-enhanced.webp') right top / 240% auto no-repeat;
  opacity:.22;
  mask-image:linear-gradient(0deg,transparent,#000 24%,#000 80%,transparent);
  -webkit-mask-image:linear-gradient(0deg,transparent,#000 24%,#000 80%,transparent);
 }
 .pid > section.pid-hero.pid-hero::before {
- background:url('assets/hero-molecules-enhanced.png') left bottom / 100% 100% no-repeat;
+ background:url('assets/hero-molecules-enhanced.webp') left bottom / 100% 100% no-repeat;
  opacity:.4;
  mask-image:linear-gradient(90deg,#000,transparent 45%);
  -webkit-mask-image:linear-gradient(90deg,#000,transparent 45%);
@@ -495,4 +495,25 @@
 /* Keep the full photographic subject below the fixed header while retaining the frame. */
 @media(min-width:901px) {
  .pid .pid-hero .pid-hero-photo img {object-fit:cover;object-position:center 62%;}
+}
+
+/* Keep both lines of the glass category labels inside their buttons. */
+.pid .pid-hero + .pid-categories .pid-category-label .elementor-button,
+.pid .pid-hero + .pid-categories .pid-category-label .elementor-button-text {
+  height:auto;max-height:none;overflow:visible;white-space:normal;
+  line-height:1.75;min-width:0;
+}
+.pid .pid-hero + .pid-categories .pid-category-label { min-height:64px;overflow:visible; }
+.pid .pid-hero .pid-hero-copy .elementor-button { height:auto;min-height:48px;white-space:normal; }
+
+@media(min-width:601px) {
+ .pid .pid-hero + .pid-categories {position:relative;top:-18px;margin-bottom:-18px;}
+}
+.pid a:focus-visible,.pid button:focus-visible {outline:2px solid #008b85;outline-offset:4px;}
+.pid .pid-hero + .pid-categories .pid-orb {transition:box-shadow .3s ease,filter .3s ease;}
+@media(hover:hover) {
+ .pid .pid-hero + .pid-categories .pid-category:hover .pid-orb {filter:brightness(1.04);box-shadow:0 9px 20px #227d8e29,inset 0 1px 6px #fff9;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .pid .pid-hero + .pid-categories .pid-orb {transition:none;}
 }

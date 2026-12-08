@@ -112,3 +112,25 @@
 @media (prefers-reduced-motion: reduce) {
   #pid-articles *, #pid-articles *::before, #pid-articles *::after { scroll-behavior: auto; transition: none; }
 }
+
+/* Bare hit targets and glass indicators; avoid rectangular button chrome. */
+#pid-articles .pid-knowledge-dot {
+ appearance:none;display:grid;place-items:center;
+ width:32px;height:44px;padding:0;border:0;border-radius:22px;
+ background:transparent;box-shadow:none;cursor:pointer;
+}
+#pid-articles .pid-knowledge-dot::before {
+ width:11px;height:11px;margin:0;border:1px solid #8cc9c1;border-radius:50%;
+ background:linear-gradient(145deg,#fff,#d5f3ed);
+ box-shadow:inset 0 1px 2px #fff,0 2px 4px #17647720;
+ transition:width .25s ease,background .25s ease,box-shadow .25s ease;
+}
+#pid-articles .pid-knowledge-dot[aria-current="true"]::before {
+ width:26px;background:linear-gradient(120deg,#126fa0,#08a67c);border-color:#008b77;
+ box-shadow:inset 0 1px 2px #ffffff80,0 2px 7px #008b7730;
+}
+#pid-articles .pid-knowledge-dot:hover::before {border-color:#087c64;}
+#pid-articles .pid-knowledge-dot:focus-visible {outline:2px solid #008b85;outline-offset:0;}
+@media(prefers-reduced-motion:reduce) {
+ #pid-articles .pid-knowledge-dot::before {transition:none;}
+}

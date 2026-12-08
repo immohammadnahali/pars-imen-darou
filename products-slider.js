@@ -46,9 +46,38 @@
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(active+(e.key==='ArrowLeft'?1:-1));}
   if(e.key==='Home'||e.key==='End'){e.preventDefault();show(e.key==='Home'?0:cards.length-1);}
  });
- stage.addEventListener('touchstart',e=>{const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY};},{passive:true});
- stage.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(active+(dx>0?1:-1));},{passive:true});
- stage.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+ let dragged = false;
+ stage.style.touchAction = 'pan-y';
+ stage.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  start = {x:event.clientX, y:event.clientY, id:event.pointerId};
+  dragged = false;
+ });
+ stage.addEventListener('pointermove', event => {
+  if (!start) return;
+  const dx = event.clientX - start.x, dy = event.clientY - start.y;
+  if (!dragged && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { start = null; return; }
+  if (Math.abs(dx) > 8) {
+   dragged = true;
+   stage.setPointerCapture(event.pointerId);
+   stage.classList.add('is-dragging');
+   cards.forEach(card => { card.style.translate = dx + 'px 0'; });
+  }
+ });
+ function endDrag(event) {
+  if (!start) return;
+  const dx = event.clientX - start.x;
+  start = null;
+  stage.classList.remove('is-dragging');
+  cards.forEach(card => { card.style.translate = ''; });
+  if (dragged && event.type !== 'pointercancel' && Math.abs(dx) > 45) show(active + (dx > 0 ? 1 : -1));
+ }
+ stage.addEventListener('pointerup', endDrag);
+ stage.addEventListener('pointercancel', endDrag);
+ stage.addEventListener('click', event => {
+  if (dragged) { event.preventDefault(); event.stopImmediatePropagation(); dragged = false; }
+ }, true);
+ stage.addEventListener('dragstart', event => event.preventDefault());
  root.querySelector('.products-close').addEventListener('click',()=>dialog.close());
  let lastWidth=0;
  const sizing=new ResizeObserver(entries=>{

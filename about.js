@@ -54,24 +54,35 @@ header.addEventListener('focusin', revealHeader);
 
 document.querySelectorAll('.research-details').forEach(details => {
   const summary = details.querySelector('summary');
-  const panel = details.querySelector('.research-detail-grid');
-  summary?.addEventListener('click', event => {
+  let animation;
+  let expanding = details.open;
+  let finishTimer;
+  summary.addEventListener('click', event => {
     event.preventDefault();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (details.open) {
-      if (reduced) { details.removeAttribute('open'); return; }
-      const animation = panel.animate([{height: `${panel.offsetHeight}px`, opacity: 1}, {height: '0px', opacity: .2}], {duration: 240, easing: 'ease-out'});
-      animation.onfinish = () => { details.removeAttribute('open'); panel.style.height = ''; panel.style.opacity = ''; };
-    } else {
-      details.setAttribute('open', '');
-      if (reduced) return;
-      const height = panel.offsetHeight;
-      panel.animate([{height: '0px', opacity: .2}, {height: `${height}px`, opacity: 1}], {duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    expanding = !expanding;
+    const startHeight = details.getBoundingClientRect().height;
+    animation?.cancel();
+    clearTimeout(finishTimer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      details.open = expanding;
+      details.style.height = '';
+      return;
     }
-  });
-  details.addEventListener('toggle', () => {
-    if (details.open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    details.style.height = '';
+    details.open = true;
+    const endHeight = expanding ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
+    details.style.overflow = 'hidden';
+    animation = details.animate(
+      { height: [startHeight + 'px', endHeight + 'px'] },
+      { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+    const finish = () => {
+      details.open = expanding;
+      details.style.height = '';
+      details.style.overflow = '';
+      animation = null;
+    };
+    animation.onfinish = finish;
+    finishTimer = setTimeout(finish, 480);
   });
 });

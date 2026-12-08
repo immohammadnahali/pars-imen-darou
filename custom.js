@@ -6,6 +6,7 @@
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const slides = $$('.pid-slide'), dots = $$('[data-slide]'), hero = $('.pid-hero');
+    let heroVisible = true;
     let current = 0, paused = reduce.matches, hover = false, focused = false, timer;
     function showSlide(index, announce = false) {
       current = (index + slides.length) % slides.length;
@@ -20,8 +21,12 @@
       pauseButton.disabled = reduce.matches;
       pauseButton.setAttribute('aria-label', paused ? 'شروع پخش خودکار' : 'توقف پخش خودکار');
       pauseButton.textContent = paused ? '▷' : 'Ⅱ';
-      if (!paused && !hover && !focused && !document.hidden && !reduce.matches) timer = setInterval(() => showSlide(current + 1), 6500);
+      if (!paused && !hover && !focused && !document.hidden && heroVisible && !reduce.matches) timer = setInterval(() => showSlide(current + 1), 6500);
     }
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0].isIntersecting;
+      syncTimer();
+    }).observe(hero);
     showSlide(0); syncTimer();
     $$('[data-hero]').forEach(b => b.addEventListener('click', () => {showSlide(current + (b.dataset.hero === 'next' ? 1 : -1), true);syncTimer();}));
     dots.forEach(b => b.addEventListener('click', () => {showSlide(Number(b.dataset.slide), true);syncTimer();}));

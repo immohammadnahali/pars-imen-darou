@@ -1,6 +1,6 @@
 /* Separate image aperture and immutable transparent foreground frame. */
 .pid > #pid-purpose {
- background-image:linear-gradient(to bottom,#eff9f8 0%,#eff9f8 calc(100vw * .35),#eff9f800 calc(100vw * .40)),url('assets/purpose-reference/background-hq.png');
+ background-image:linear-gradient(to bottom,#eff9f8 0%,#eff9f8 calc(100vw * .35),#eff9f800 calc(100vw * .40)),url('assets/purpose-reference/background-hq.webp');
 }
 .pid #pid-purpose .purpose-slide-layer,
 .pid #pid-purpose .purpose-independent-frame {
@@ -8,7 +8,7 @@
 }
 .pid #pid-purpose .purpose-independent-frame {
  z-index:1;pointer-events:none;
- background:url('assets/purpose-reference/eco-frame.png') left top/100% auto no-repeat;
+ background:url('assets/purpose-reference/eco-frame.webp') left top/100% auto no-repeat;
 }
 .pid #pid-purpose .purpose-slide-layer {
  z-index:0;mask:none;-webkit-mask:none;
@@ -16,7 +16,7 @@
  background-size:cover;background-position:center;background-color:#86af5b;
 }
 .pid #pid-purpose .purpose-slide-layer[data-slide="0"] {
- background-image:url('assets/purpose-reference/background-hq.png');
+ background-image:url('assets/purpose-reference/background-hq.webp');
  background-size:215.86% 282.55%;background-position:80.5% 23.9%;
 }
 .pid #pid-purpose .purpose-slide-layer[data-slide="1"] {background-image:url('assets/purpose.webp');background-size:cover;background-position:center;}
@@ -43,4 +43,20 @@
 
 /* All slides are photographs, independently scaled with their natural ratio. */
 .pid #pid-purpose .purpose-slide-layer[data-slide] {background-size:cover;background-position:center;background-repeat:no-repeat;}
-.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-image:url('assets/purpose-reference/meadow-panorama.png');}
+.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-image:url('assets/purpose-reference/meadow-panorama.webp');}
+
+/* Small duotone botanical and scientific emblems. */
+.pid #pid-purpose .pid-values .pid-orb img {
+ visibility:visible!important;opacity:1;filter:none!important;
+ width:62%;height:62%;object-fit:contain;
+}
+.pid #pid-purpose .pid-values .pid-orb .elementor-widget-container {
+ width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+}
+.pid #pid-purpose .pid-values .pid-orb::after {display:none!important;}
+.pid #pid-purpose .purpose-value-button {transition:transform .35s cubic-bezier(.22,1,.36,1),filter .35s ease;}
+@media(prefers-reduced-motion:reduce) {
+ .pid #pid-purpose .purpose-value-button {transition:none;}
+}
+
+.pid #pid-purpose .pid-values .pid-orb {padding:0!important;}
