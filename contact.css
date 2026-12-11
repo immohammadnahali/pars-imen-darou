@@ -216,3 +216,8 @@
 }
 @media(max-width:850px) { .contact-lower { grid-template-columns:1fr; }.contact-quick { grid-template-columns:1fr; }.contact-quick>div+div { border-right:0;border-top:1px solid #0c8b9233;padding:18px 0 0; } }
 @media(max-width:480px) { .contact-panel { padding:20px; }#contact-form { grid-template-columns:1fr; }.contact-map iframe { height:290px; } }
+@media(min-width:761px){
+ .contact-hero .pid-wrap{padding-block:clamp(23px,3vw,45px) clamp(65px,6vw,99px)}
+ .contact-grid section{padding:16px 15px 25px;gap:8px}
+ .contact-grid h2{font-size:20px}
+}

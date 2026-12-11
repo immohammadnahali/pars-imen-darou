@@ -43,7 +43,7 @@
 
 /* All slides are photographs, independently scaled with their natural ratio. */
 .pid #pid-purpose .purpose-slide-layer[data-slide] {background-size:cover;background-position:center;background-repeat:no-repeat;}
-.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-image:url('assets/purpose-reference/meadow-panorama.webp');}
+.pid #pid-purpose .purpose-slide-layer[data-slide="0"] {background-image:url('assets/purpose-reference/meadow-panorama-display.webp');}
 
 /* Small duotone botanical and scientific emblems. */
 .pid #pid-purpose .pid-values .pid-orb img {

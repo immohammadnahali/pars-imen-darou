@@ -42,10 +42,20 @@
     hero.addEventListener('touchend', e => {const dx = e.changedTouches[0].clientX - touchX;if(Math.abs(dx)>60){showSlide(current+(dx>0?1:-1),true);syncTimer();}}, {passive:true});
     const menuButton = $('.pid-menu-toggle'), nav = $('.pid-navigation nav');
     const header=$('.pid-header');
+    const backToTop = $('.research-back-top');
+    function updateBackToTop() {
+      if (backToTop) backToTop.hidden = window.scrollY < 240;
+    }
+    backToTop?.addEventListener('click', event => {
+      event.preventDefault();
+      window.scrollTo({top: 0, behavior: reduce.matches ? 'instant' : 'smooth'});
+    });
+    updateBackToTop();
     let previousY=window.scrollY, travel=0, lastDirection=0, scrollQueued=false;
     function revealHeader(){header.classList.remove('is-scroll-hidden');header.inert=false;header.removeAttribute('aria-hidden');}
     function updateHeader(){
       scrollQueued=false;
+      updateBackToTop();
       const y=window.scrollY,delta=y-previousY;previousY=y;
       if(y<90||header.querySelector(':focus-visible')||nav.classList.contains('is-open')){travel=0;revealHeader();return;}
       const direction=Math.sign(delta);
@@ -64,7 +74,7 @@
     });
     function closeMenu(){nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}
     menuButton.addEventListener('click', () => {const open=nav.classList.toggle('is-open');menuButton.setAttribute('aria-expanded',String(open));});
-    nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+    nav.addEventListener('click',e=>{if(!e.defaultPrevented && e.target.closest('a'))closeMenu();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('is-open')){closeMenu();menuButton.focus();}});
     document.addEventListener('click',e=>{if(!e.target.closest('.pid-navigation'))closeMenu();});
     const cards = $$('.pid-product-card'), track = $('.pid-product-track');
@@ -114,7 +124,7 @@
     function openDialog(title,build){
       dialog.replaceChildren();
       const close=document.createElement('button');close.className='pid-dialog-close';close.textContent='بستن';close.addEventListener('click',()=>dialog.close());dialog.append(close);
-      const h=document.createElement('h2');h.id='pid-dialog-title';h.textContent=title;dialog.append(h);build(dialog);dialog.showModal();
+      const h=document.createElement('h2');h.id='pid-dialog-title';h.textContent=title;dialog.append(h);build(dialog);dialog.showModal();dialog.querySelector('input[type="search"]')?.focus();
     }
     root.addEventListener('click',e=>{
       const link=e.target.closest('a');if(!link)return;
@@ -138,8 +148,8 @@
         const links=[...nav.querySelectorAll('a'),...root.querySelectorAll('.pid-category-label a')];
         const matches=links.filter(a=>a.textContent.includes(q));
         if(!matches.length){results.textContent='نتیجه‌ای پیدا نشد.';return;}
-        matches.forEach(a=>{const item=a.cloneNode(true);item.addEventListener('click',()=>dialog.close());results.append(item);});
-      });input.focus();
+        matches.forEach(a=>{const item=document.createElement('a');item.href=a.href;const icon=a.querySelector('img,svg');if(icon)item.append(icon.cloneNode(true));const text=document.createElement('span');text.textContent=(a.querySelector('span')?.textContent.trim() || a.textContent.trim()).replace(/[⌄←]/g,'').trim();item.append(text);item.addEventListener('click',()=>dialog.close());results.append(item);});
+      });
     }));
   }
   const start=()=>document.querySelectorAll('.pid').forEach(init);

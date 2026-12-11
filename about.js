@@ -6,7 +6,7 @@ menuButton?.addEventListener('click', () => {
   navigation?.classList.toggle('is-open', open);
 });
 navigation?.addEventListener('click', event => {
-  if (event.target.closest('a')) {
+  if (!event.defaultPrevented && event.target.closest('a')) {
     menuButton?.setAttribute('aria-expanded', 'false');
     navigation.classList.remove('is-open');
   }

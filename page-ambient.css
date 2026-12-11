@@ -71,7 +71,7 @@
 .pid {isolation:isolate;}
 .pid::before {
  content:"";position:fixed;inset:90px -24px -24px;z-index:-1;pointer-events:none;
- background:url('assets/botanical.webp') 66% 58% / cover no-repeat;
+ background:url('assets/botanical-display.webp') 66% 58% / cover no-repeat;
  filter:blur(65px) brightness(1.65) saturate(.22);
  opacity:.12;
  -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 84%,transparent);
