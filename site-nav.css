@@ -131,3 +131,37 @@
 }
 .pid-dialog .pid-search-submit{display:block;margin:0 auto 12px 0;padding:8px 18px;font:inherit;font-weight:700;color:white;background:linear-gradient(120deg,#067857,#0c6171);border:0;border-radius:var(--pid-radius-sm);cursor:pointer}
 .pid-dialog .pid-search-submit:hover{background:#075e50}
+
+.product-arrows {display:none}
+.profile-jumps a[aria-current="location"] {background:#096c50;color:white}
+.profile-jumps a[aria-current="location"] svg {color:inherit}
+@media(max-width:1050px) {
+  .pid .profile-jumps {top:var(--pid-header-h,72px);z-index:20;background:#f4fcf9;scrollbar-width:none}
+  .pid .pid-header.is-scroll-hidden ~ main .profile-jumps {top:0}
+  .pid .profile-information section {scroll-margin-top:calc(var(--pid-header-h,72px) + 76px)}
+  @media(prefers-reduced-motion:no-preference) {
+    .pid .profile-jumps {transition:top .22s ease-out}
+  }
+  .pid .profile-jumps a[aria-current="location"] {background:#096c50;color:white}
+  .pid .profile-jumps a[aria-current="location"] svg {color:inherit}
+}
+@media(max-width:760px) {
+  #pid-products .products-stage:not(.is-single) .product-arrows {
+    position:absolute;inset:50% 1px auto;transform:translateY(-50%);z-index:5;
+    display:flex;justify-content:space-between;pointer-events:none;
+  }
+  .product-arrows button {
+    pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;
+    padding:0;border:1px solid white;border-radius:50%;background:#08745a;color:white;
+    font:22px/1 Arial;box-shadow:0 3px 12px #164d5240;touch-action:manipulation;
+  }
+  #pid-products .products-select::before,#pid-products .products-select::after {display:none}
+}
+@media(max-width:1050px), (pointer:coarse) {
+  .pid .pid-header,.pid .pid-header::before,.pid .profile-jumps,
+  .pid .products-card,.pid .paper,.pid .profile-card,.pid .journal-card,
+  .pid .research-card,.pid .products-category,.pid .research-back-top {
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .pid #pid-products .products-decoration::before,.pid #pid-products .products-decoration::after {animation:none}
+}

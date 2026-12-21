@@ -1,3 +1,13 @@
+// A mobile browser resizing its address bar must not shift the page during a swipe.
+function onHeroResize(callback) {
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    if (matchMedia('(pointer:coarse)').matches && innerWidth === width) return;
+    width = innerWidth;
+    callback();
+  }, {passive:true});
+}
+
 /* Size only the opening Hero; keep the following sections untouched. */
 (() => {
   const hero = document.querySelector('.pid-hero');
@@ -15,7 +25,7 @@
     });
   };
   new ResizeObserver(update).observe(categories);
-  window.addEventListener('resize', update, {passive:true});
+  onHeroResize(update);
   document.fonts.ready.then(update);
   update();
 })();
@@ -33,5 +43,5 @@
   const observer = new ResizeObserver(alignButtons);
   copies.forEach(copy => Array.from(copy.children).forEach(el => observer.observe(el)));
   document.fonts.ready.then(alignButtons);
-  window.addEventListener('resize', alignButtons);
+  onHeroResize(alignButtons);
 })();

@@ -72,53 +72,55 @@
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(relative(e.key==='ArrowLeft'?1:-1));}
   if(e.key==='Home'||e.key==='End'){e.preventDefault();show(e.key==='Home'?members[0]:members[members.length-1]);}
  });
+ const arrows = document.createElement('div');
+ arrows.className = 'product-arrows';
+ for (const [step,label] of [[-1,'محصول قبلی'],[1,'محصول بعدی']]) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label',label);
+  button.textContent = step === 1 ? '←' : '→';
+  button.addEventListener('click', () => show(relative(step)));
+  arrows.append(button);
+ }
+ stage.append(arrows);
  let dragged = false;
- stage.style.touchAction = 'pan-y';
+ stage.style.touchAction = 'pan-y pinch-zoom';
  stage.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('.product-arrows')) return;
   dragged = false;
-  if (members.length === 1) return;
+  if (members.length < 2) return;
   start = {x:event.clientX, y:event.clientY, id:event.pointerId};
  });
  stage.addEventListener('pointermove', event => {
-  if (!start || event.pointerId !== start.id) return;
-  const dx = event.clientX - start.x, dy = event.clientY - start.y;
-  if (!dragged && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { start = null; return; }
-  if (dragged || Math.abs(dx) > 8) {
+  if (!start || event.pointerId !== start.id || dragged) return;
+  const dx = Math.abs(event.clientX - start.x);
+  const dy = Math.abs(event.clientY - start.y);
+  if (Math.max(dx,dy) < 8) return;
+  if (dy >= dx) { resetDrag(); return; }
+  dragged = true;
+  stage.setPointerCapture(event.pointerId);
+ });
+ function resetDrag() { start = null; }
+ stage.addEventListener('pointerup', event => {
+  if (!start || start.id !== event.pointerId) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  resetDrag();
+  if (Math.abs(dx) >= 30 && (dragged || Math.abs(dx) > Math.abs(dy))) {
    dragged = true;
-   stage.setPointerCapture(event.pointerId);
-   stage.classList.add('is-dragging');
-   // Advance within the category as dragging continues. Keep the remaining
-   // movement small enough that the three visible cards stay in their stage.
-   const distance = Math.min(160, stage.clientWidth * .28);
-   if (Math.abs(dx) >= distance) {
-    show(relative(dx > 0 ? 1 : -1));
-    start.x = event.clientX;
-    cards.forEach(card => { card.style.translate = ''; });
-   } else {
-    const preview = Math.tanh(dx / distance) * Math.min(55, stage.clientWidth * .1);
-    cards.forEach(card => { card.style.translate = preview + 'px 0'; });
-   }
+   show(relative(dx > 0 ? 1 : -1));
   }
  });
- function endDrag(event) {
-  if (!start || event.pointerId !== start.id) return;
-  const dx = event.clientX - start.x;
-  resetDrag();
-  if (dragged && event.type === 'pointerup' && Math.abs(dx) > 45) show(relative(dx > 0 ? 1 : -1));
- }
- function resetDrag() {
-  const pointerId = start?.id;
-  start = null;
-  stage.classList.remove('is-dragging');
-  cards.forEach(card => { card.style.translate = ''; });
-  if (pointerId !== undefined && stage.hasPointerCapture(pointerId)) stage.releasePointerCapture(pointerId);
- }
- stage.addEventListener('pointerup', endDrag);
- stage.addEventListener('pointercancel', endDrag);
- stage.addEventListener('lostpointercapture', resetDrag);
+ stage.addEventListener('pointercancel', resetDrag);
+ stage.addEventListener('lostpointercapture', event => {
+  if (event.target === stage) resetDrag();
+ });
  stage.addEventListener('click', event => {
-  if (dragged) { event.preventDefault(); event.stopImmediatePropagation(); dragged = false; }
+  if (dragged && event.detail && !event.target.closest('.product-arrows')) {
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   dragged = false;
+  }
  }, true);
  stage.addEventListener('dragstart', event => event.preventDefault());
  root.querySelector('.products-close').addEventListener('click',()=>dialog.close());
@@ -140,5 +142,5 @@
  else show(0);
  sizeStage();
  document.fonts?.ready.then(sizeStage);
- window.addEventListener?.('resize',sizeStage);
+ window.matchMedia('(orientation: landscape)').addEventListener('change',sizeStage);
 })();

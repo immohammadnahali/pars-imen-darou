@@ -17,6 +17,10 @@ document.querySelectorAll('.about-person-photo img').forEach(image => {
 });
 const header = document.querySelector('.pid-header');
 const backToTop = document.querySelector('.research-back-top');
+backToTop?.addEventListener('click', event => {
+  event.preventDefault();
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+});
 function updateBackToTop() {
   if (backToTop) backToTop.hidden = scrollY < 240;
 }

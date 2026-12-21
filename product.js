@@ -270,4 +270,37 @@
       });
     }
   }
+
+  const jumps = content.querySelector('.profile-jumps');
+  const tabs = [...jumps.querySelectorAll('a[href^="#"]')];
+  const sections = tabs.map(tab => document.querySelector(tab.hash));
+  const compact = matchMedia('(max-width:1050px)');
+  const header = document.querySelector('.pid-header');
+  let selected;
+  let queued = false;
+  function updateSection() {
+    queued = false;
+    const edge = (header.classList.contains('is-scroll-hidden') ? 0 : header.offsetHeight)
+      + (compact.matches ? jumps.offsetHeight + 112 : 60);
+    let index = 0;
+    for (let i = 1; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= edge) index = i;
+    }
+    const tab = tabs[index];
+    if (tab === selected) return;
+    selected?.removeAttribute('aria-current');
+    tab.setAttribute('aria-current','location');
+    selected = tab;
+    if (compact.matches) {
+      const area = jumps.getBoundingClientRect();
+      const bounds = tab.getBoundingClientRect();
+      jumps.scrollLeft += bounds.left + bounds.width/2 - area.left - area.width/2;
+    }
+  }
+  function queueSection() {
+    if (!queued) { queued = true; requestAnimationFrame(updateSection); }
+  }
+  window.addEventListener('scroll',queueSection,{passive:true});
+  window.addEventListener('resize',queueSection);
+  updateSection();
 })();
