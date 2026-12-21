@@ -35,7 +35,6 @@ for (const card of document.querySelectorAll('.listing article')) {
   }
   const link = card.querySelector('a');
   link.before(details);
-  details.append(link);
 }
 function normalize(value) {
   return value.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c-]+/g,'').toLowerCase();
