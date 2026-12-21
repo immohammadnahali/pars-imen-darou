@@ -6,40 +6,21 @@
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const slides = $$('.pid-slide'), dots = $$('[data-slide]'), hero = $('.pid-hero');
-    let heroVisible = true;
-    let current = 0, paused = reduce.matches, hover = false, focused = false, timer;
+    let current = 0;
     function showSlide(index, announce = false) {
+      restart();
       current = (index + slides.length) % slides.length;
       slides.forEach((s, i) => {s.classList.toggle('is-active', i === current);s.setAttribute('aria-hidden', String(i !== current));s.inert = i !== current;});
       dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === current)));
       if (announce) $('.pid-slide-status').textContent = `اسلاید ${current + 1} از ${slides.length}`;
     }
-    const pauseButton = $('.pid-pause');
-    function syncTimer() {
-      clearInterval(timer);
-      pauseButton.setAttribute('aria-pressed', String(paused));
-      pauseButton.disabled = reduce.matches;
-      pauseButton.setAttribute('aria-label', paused ? 'شروع پخش خودکار' : 'توقف پخش خودکار');
-      pauseButton.textContent = paused ? '▷' : 'Ⅱ';
-      if (!paused && !hover && !focused && !document.hidden && heroVisible && !reduce.matches) timer = setInterval(() => showSlide(current + 1), 6500);
-    }
-    new IntersectionObserver(entries => {
-      heroVisible = entries[0].isIntersecting;
-      syncTimer();
-    }).observe(hero);
-    showSlide(0); syncTimer();
-    $$('[data-hero]').forEach(b => b.addEventListener('click', () => {showSlide(current + (b.dataset.hero === 'next' ? 1 : -1), true);syncTimer();}));
-    dots.forEach(b => b.addEventListener('click', () => {showSlide(Number(b.dataset.slide), true);syncTimer();}));
-    pauseButton.addEventListener('click', () => {paused = !paused;syncTimer();});
-    hero.addEventListener('mouseenter', () => {hover = true;syncTimer();});
-    hero.addEventListener('mouseleave', () => {hover = false;syncTimer();});
-    hero.addEventListener('focusin', () => {focused = true;syncTimer();});
-    hero.addEventListener('focusout', e => {if (!hero.contains(e.relatedTarget)) {focused = false;syncTimer();}});
-    document.addEventListener('visibilitychange', syncTimer);
-    reduce.addEventListener('change', () => {if(reduce.matches) paused = true;syncTimer();});
+    const restart = pidSlideClock(hero, $('.pid-pause'), () => showSlide(current + 1));
+    showSlide(0);
+    $$('[data-hero]').forEach(b => b.addEventListener('click', () => {showSlide(current + (b.dataset.hero === 'next' ? 1 : -1), true);}));
+    dots.forEach(b => b.addEventListener('click', () => {showSlide(Number(b.dataset.slide), true);}));
     let touchX;
     hero.addEventListener('touchstart', e => {touchX = e.changedTouches[0].clientX;}, {passive:true});
-    hero.addEventListener('touchend', e => {const dx = e.changedTouches[0].clientX - touchX;if(Math.abs(dx)>60){showSlide(current+(dx>0?1:-1),true);syncTimer();}}, {passive:true});
+    hero.addEventListener('touchend', e => {const dx = e.changedTouches[0].clientX - touchX;if(Math.abs(dx)>60){showSlide(current+(dx>0?1:-1),true);}}, {passive:true});
     const menuButton = $('.pid-menu-toggle'), nav = $('.pid-navigation nav');
     const header=$('.pid-header');
     const backToTop = $('.research-back-top');
@@ -57,7 +38,7 @@
       scrollQueued=false;
       updateBackToTop();
       const y=window.scrollY,delta=y-previousY;previousY=y;
-      if(y<90||header.querySelector(':focus-visible')||nav.classList.contains('is-open')){travel=0;revealHeader();return;}
+      if(y<90||header.querySelector(':focus-visible, .pid-mega-trigger[aria-expanded=true], .pid-about-nav details[open]')||nav.classList.contains('is-open')){travel=0;revealHeader();return;}
       const direction=Math.sign(delta);
       if(direction!==lastDirection){travel=0;lastDirection=direction;}
       travel+=Math.abs(delta);
@@ -69,7 +50,7 @@
     header.addEventListener('focusin',revealHeader);
     hero.addEventListener('keydown',e=>{
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-        e.preventDefault();showSlide(current+(e.key==='ArrowLeft'?1:-1),true);syncTimer();
+        e.preventDefault();showSlide(current+(e.key==='ArrowLeft'?1:-1),true);
       }
     });
     function closeMenu(){nav.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');}
@@ -86,7 +67,7 @@
       track.scrollTo({left:0,behavior:'instant'});
       const selected = categoryButtons.find(b=>b.dataset.category===key);
       const label=selected.textContent.trim();
-      $('.pid-category-destination').href='https://parsimendaru.com/fa/products/'+key;
+      $('.pid-category-destination').href='products.html?category='+key;
       $('.pid-category-destination').textContent='مشاهده دسته '+label;
       if(announce)status.textContent=`${cards.filter(c=>!c.hidden).length.toLocaleString('fa-IR')} جایگاه نمونه برای محصولات ${label}`;
     }
@@ -116,7 +97,13 @@
       b.id=`pid-faq-button-${i}`;answer.id=`pid-faq-answer-${i}`;
       b.setAttribute('aria-controls',answer.id);b.setAttribute('aria-expanded','false');
       answer.setAttribute('role','region');answer.setAttribute('aria-labelledby',b.id);answer.hidden=true;
-      h.replaceChildren(b);b.addEventListener('click',()=>{answer.hidden=!answer.hidden;b.setAttribute('aria-expanded',String(!answer.hidden));});
+      h.replaceChildren(b);
+      answer.inert = true;
+      b.addEventListener('click', () => {
+        answer.hidden = !answer.hidden;
+        answer.inert = answer.hidden;
+        b.setAttribute('aria-expanded', String(!answer.hidden));
+      });
     });
     const dialog=document.createElement('dialog');dialog.className='pid-dialog';dialog.setAttribute('aria-labelledby','pid-dialog-title');
     document.body.append(dialog);
@@ -138,19 +125,7 @@
         });
       }
     });
-    $('.pid-search-open').addEventListener('click',()=>openDialog('جستجو در این صفحه',d=>{
-      const label=document.createElement('label');label.textContent='نام دسته یا بخش';label.htmlFor='pid-search-input';
-      const input=document.createElement('input');input.id='pid-search-input';input.type='search';
-      const results=document.createElement('div');results.className='pid-search-results';results.setAttribute('aria-live','polite');
-      d.append(label,input,results);
-      input.addEventListener('input',()=>{
-        results.replaceChildren();const q=input.value.trim();if(!q)return;
-        const links=[...nav.querySelectorAll('a'),...root.querySelectorAll('.pid-category-label a')];
-        const matches=links.filter(a=>a.textContent.includes(q));
-        if(!matches.length){results.textContent='نتیجه‌ای پیدا نشد.';return;}
-        matches.forEach(a=>{const item=document.createElement('a');item.href=a.href;const icon=a.querySelector('img,svg');if(icon)item.append(icon.cloneNode(true));const text=document.createElement('span');text.textContent=(a.querySelector('span')?.textContent.trim() || a.textContent.trim()).replace(/[⌄←]/g,'').trim();item.append(text);item.addEventListener('click',()=>dialog.close());results.append(item);});
-      });
-    }));
+
   }
   const start=()=>document.querySelectorAll('.pid').forEach(init);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

@@ -1,6 +1,6 @@
 (async () => {
   const profiles = window.pidProductProfiles || [];
-  const slug = new URLSearchParams(location.search).get('product') || 'poultry-mycotoxifin';
+  const slug = new URLSearchParams(location.search).get('product');
   const product = profiles.find(profile => profile.slug === (slug === 'puc-plus' ? 'puc' : slug === 'mycota' ? 'poultry-mycotoxifin' : slug));
 
   if (!product) {
@@ -50,6 +50,77 @@
   const name = escape(product.name);
   const groupName = groups[product.group];
   const groupUrl = 'products.html?category=' + product.group;
+  const researchByProduct = {
+    "bioherbal-poultry": [
+      [
+        "broiler-growth",
+        "بیوهربال و رشد جوجه‌های گوشتی"
+      ],
+      [
+        "broiler-gut",
+        "مکمل‌های گیاهی و سلامت رودهٔ جوجه‌های گوشتی"
+      ],
+      [
+        "early-feeding",
+        "تغذیهٔ زودهنگام و افزودنی‌های خوراک جوجه‌های گوشتی"
+      ],
+      [
+        "laying-hens",
+        "بیوهربال در جیرهٔ مرغ‌های تخم‌گذار"
+      ]
+    ],
+    "pi222": [
+      [
+        "crayfish",
+        "بیهوشی شاه‌میگوی آب شیرین با PI222"
+      ]
+    ],
+    "cattle-bioherbal": [
+      [
+        "calf-growth",
+        "بیوهربال در خوراک آغازین گوساله‌های شیرخوار"
+      ],
+      [
+        "lambs",
+        "مقایسهٔ سه نوع مکمل در تغذیهٔ بره‌ها"
+      ],
+      [
+        "fattening-calves",
+        "بیوهربال و هضم خوراک در گوساله‌های پرواری"
+      ]
+    ],
+    "calf-immunofin": [
+      [
+        "dairy-calves",
+        "ایمونوفین در شیر گوساله‌های هلشتاین"
+      ]
+    ],
+    "bioherbal-liquid": [
+      [
+        "newcastle",
+        "بیوهربال و پاسخ به واکسن نیوکاسل"
+      ]
+    ],
+    "antibiofin": [
+      [
+        "antibiofin",
+        "آنتی‌بیوفین و عملکرد رشد جوجه‌های گوشتی"
+      ]
+    ],
+    "vitagel": [
+      [
+        "early-feeding",
+        "تغذیهٔ زودهنگام و افزودنی‌های خوراک جوجه‌های گوشتی"
+      ]
+    ],
+    "immunofin": [
+      [
+        "egg-quality",
+        "ایمونوفین و کیفیت تخم‌مرغ در مرغ‌های تخم‌گذار"
+      ]
+    ]
+  };
+  const papers = researchByProduct[product.slug] || [];
   const related = profiles.filter(item => item.group === product.group && item !== product).slice(0, 3);
   const isPackshot = !product.image.startsWith('assets/catalogs/');
   const catalogTitle = 'بروشور ' + name;
@@ -144,6 +215,11 @@
           </div>
           <a class="profile-button profile-button-light" href="${contactUrl}">تماس با ما ${icon('arrow')}</a>
         </section>
+
+        ${papers.length ? `<section class="profile-papers" aria-labelledby="profile-papers-title">
+          <h2 id="profile-papers-title">پژوهش‌های مرتبط</h2>
+          ${papers.map(([id, title]) => `<a href="articles.html#paper-${id}">${escape(title)} <span aria-hidden="true">←</span></a>`).join('')}
+        </section>` : ''}
 
         <section id="product-related" class="profile-related" aria-labelledby="profile-related-title">
           <div class="profile-related-heading">

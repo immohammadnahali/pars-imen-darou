@@ -5,7 +5,7 @@ document.querySelectorAll('[data-copy]').forEach(button => {
     const source = document.getElementById(button.dataset.copy);
     try {
       await navigator.clipboard.writeText(source.textContent);
-      copyStatus.textContent = source.id === 'company-email' ? 'ایمیل کپی شد' : 'نشانی کپی شد';
+      copyStatus.textContent = source.id === 'company-mobile' ? 'شماره کپی شد' : source.id === 'company-email' ? 'ایمیل کپی شد' : 'نشانی کپی شد';
     } catch {
       window.getSelection().selectAllChildren(source);
       copyStatus.textContent = 'متن انتخاب شد. از گزینهٔ کپی دستگاه استفاده کنید.';
@@ -17,8 +17,10 @@ document.querySelectorAll('[data-copy]').forEach(button => {
 
 document.getElementById('contact-form')?.addEventListener('submit', event => {
   event.preventDefault();
-  const values = new FormData(event.currentTarget);
-  const subject = values.get('subject');
-  const body = 'نام: ' + values.get('name') + '\nایمیل: ' + values.get('email') + '\n\n' + values.get('message');
-  location.href = 'mailto:Parsimendaru@yahoo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const subject = 'پیام از سایت پارس ایمن دارو';
+  const body = [values.get('name'), values.get('email'), '', values.get('message')].join('\r\n');
+  form.querySelector('[role=status]').textContent = 'برای ارسال، پیام را در برنامهٔ ایمیل خود تأیید کنید. اگر برنامه باز نشد، از نشانی ایمیل بالای صفحه استفاده کنید.';
+  location.href = form.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });

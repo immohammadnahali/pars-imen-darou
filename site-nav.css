@@ -2,7 +2,7 @@
 .pid .pid-header .pid-navigation .pid-mega-trigger{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px}
 :is(.pid-mega-trigger,.pid-about-nav summary)>span{inline-size:7px;block-size:7px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg);margin-block-start:-4px;transition:transform .2s}
 :is(.pid-mega-trigger[aria-expanded=true],.pid-about-nav details[open] summary)>span{transform:rotate(135deg);margin-block-start:4px}
-.pid .pid-header .pid-navigation nav .pid-mega-trigger[aria-expanded=true]{color:#087c45}
+.pid .pid-header .pid-navigation nav .pid-mega-trigger[aria-expanded=true]{color:var(--pid-green)}
 .pid .pid-mega[hidden]{display:none}
 .pid .pid-mega{
   position:absolute;z-index:16;top:calc(100% + 13px);left:50%;transform:translateX(-50%);
@@ -12,15 +12,15 @@
   box-shadow:0 17px 40px #0f485e30,0 0 0 1px #0b81752c,inset 0 2px 0 #fff;
 }
 .pid .pid-mega a::after{display:none}
-.pid .pid-header .pid-navigation nav .pid-mega a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 10px;color:#174c64;font-size:13px;border-radius:11px;text-align:start}
+.pid .pid-header .pid-navigation nav .pid-mega a{display:flex;align-items:center;justify-content:space-between;gap:var(--pid-space-2);min-height:44px;padding:7px 10px;color:var(--pid-teal-800);font-size:13px;border-radius:11px;text-align:start}
 .pid .pid-header .pid-navigation nav .pid-mega a:is(:hover,:focus-visible){color:#075b40;background:#dcf7ed}
-.pid .pid-mega a:focus-visible,.pid-mega-trigger:focus-visible,.pid-search-link:focus-visible{outline:2px solid #124d91;outline-offset:2px}
-.pid-mega-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 5px 6px}
+.pid .pid-mega a:focus-visible,.pid-mega-trigger:focus-visible,.pid-search-link:focus-visible{outline:2px solid var(--pid-blue);outline-offset:2px}
+.pid-mega-heading{display:flex;justify-content:space-between;align-items:center;gap:var(--pid-space-2);padding:0 5px 6px}
 .pid-mega-heading strong,.pid-mega-knowledge strong{font-size:15px}
 .pid-mega-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .pid .pid-header .pid-navigation nav .pid-mega-categories a{justify-content:start;background:#ffffffa8;border:1px solid #fff}
 .pid .pid-mega-categories img{width:30px;height:30px;object-fit:contain;flex:none}
-.pid-mega-knowledge{padding:10px 12px;border-radius:18px 34px 18px 18px;color:#fff;background:radial-gradient(ellipse at 0% 100%,#1c9c8b,transparent 70%),linear-gradient(150deg,#124d91,#0b5b59)}
+.pid-mega-knowledge{padding:10px 12px;border-radius:18px 34px 18px 18px;color:#fff;background:radial-gradient(ellipse at 0% 100%,#1c9c8b,transparent 70%),linear-gradient(150deg,var(--pid-blue),#0b5b59)}
 .pid-mega-knowledge strong{display:block;padding:4px 9px 7px}
 .pid .pid-header .pid-navigation nav .pid-mega-knowledge a{color:#fff;border-top:1px solid #ffffff3d}
 .pid .pid-header .pid-navigation nav .pid-mega-knowledge a:is(:hover,:focus-visible){color:#fff;background:#ffffff26;outline-color:#fff}
@@ -29,17 +29,17 @@
 @media(max-width:800px){
   .pid .pid-header .pid-navigation nav.is-open{max-height:calc(100dvh - var(--pid-header-h,72px) - 30px);overflow:auto}
   .pid .pid-header .pid-navigation .pid-mega-trigger{display:flex;justify-content:space-between}
-  .pid .pid-mega{position:static;transform:none;width:auto;grid-template-columns:1fr;padding:11px;gap:11px;border-radius:16px;box-shadow:none}
+  .pid .pid-mega{position:static;transform:none;width:auto;grid-template-columns:1fr;padding:11px;gap:11px;border-radius:var(--pid-radius-md);box-shadow:none}
   .pid .pid-mega-knowledge{border-radius:13px}
   .pid .pid-mega-heading{flex-wrap:wrap}
 }
 @media(max-width:360px){.pid .pid-mega-categories{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:is(.pid-mega-trigger,.pid-about-nav summary)>span{transition:none}}
 .pid .pid-header .pid-navigation .pid-about-nav{position:relative;display:flex;align-items:center;gap:3px;white-space:nowrap}
-.pid-about-nav summary{list-style:none;cursor:pointer;padding:7px;line-height:1;color:#087c45}
+.pid-about-nav summary{list-style:none;cursor:pointer;padding:7px;line-height:1;color:var(--pid-green)}
 .pid-about-nav summary::-webkit-details-marker{display:none}
-.pid-about-nav details>div{position:absolute;top:100%;right:0;display:grid;min-width:185px;padding:8px;background:#effcf8;border:1px solid white;border-radius:16px;box-shadow:0 10px 24px #174c642c;z-index:20}
-.pid .pid-header .pid-navigation nav .pid-about-nav details a{padding:9px;color:#174c64}
+.pid-about-nav details>div{position:absolute;top:100%;right:0;display:grid;min-width:185px;padding:8px;background:#effcf8;border:1px solid white;border-radius:var(--pid-radius-md);box-shadow:0 10px 24px #174c642c;z-index:20}
+.pid .pid-header .pid-navigation nav .pid-about-nav details a{padding:9px;color:var(--pid-teal-800)}
 .pid .pid-header .pid-navigation nav .pid-about-nav details a::after{display:none}
 .pid .pid-mega-products section[hidden]{display:none}
 .pid .pid-mega-products section{max-height:min(350px,60dvh);overflow:auto}
@@ -56,9 +56,78 @@
 }
 .pid .pid-header .pid-navigation .pid-about-nav{display:block}
 .pid-about-nav summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;color:#254b5d;font-size:clamp(13px,.9vw,16.5px);font-weight:600}
-.pid-about-nav summary:is(:hover,:focus-visible),.pid-about-nav details[open] summary{color:#087c45}
+.pid-about-nav summary:is(:hover,:focus-visible),.pid-about-nav details[open] summary{color:var(--pid-green)}
 
 @media(max-width:800px){
- .pid-about-nav summary{justify-content:space-between;padding:9px;font-size:16px}
+ .pid-about-nav summary{justify-content:space-between;padding:9px;font-size:var(--pid-body-size)}
  .pid-about-nav details[open]{display:block}
 }
+
+/* Shared navigation state and motion. */
+.pid .pid-header .pid-navigation nav>a:first-child:not([aria-current]):not(:hover):not(:focus-visible){
+  color:#254b5d
+}
+.pid .pid-header .pid-navigation nav>a:first-child:not([aria-current]):not(:hover):not(:focus-visible)::after{
+  opacity:0;transform:scaleX(0)
+}
+.pid .pid-header .pid-navigation nav a[aria-current="page"],
+.pid .pid-about-nav:has([aria-current="page"]) summary{color:var(--pid-green)}
+.pid .pid-header .pid-navigation nav>a[aria-current="page"]::after{opacity:1;transform:scaleX(1)}
+.pid .pid-tools .pid-en-stub{display:inline-flex;color:#254b5d;border:0;padding:0}
+@media(min-width:801px){
+  .pid .pid-mega{align-items:start}
+  .pid-mega-products{
+    height:min(365px,67dvh);min-width:0;overflow:hidden
+  }
+  .pid .pid-mega-products section{
+    height:100%;max-height:none;overflow:auto;overscroll-behavior:contain;
+    scrollbar-gutter:stable
+  }
+  .pid-mega-products strong{position:sticky;top:0;z-index:1;background:#155780;border-radius:8px 13px 0 0}
+  .pid .pid-header .pid-navigation nav .pid-mega-products a{white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @supports selector(details::details-content) and (interpolate-size:allow-keywords){
+    .pid details{interpolate-size:allow-keywords}
+    .pid details::details-content{
+      block-size:0;opacity:0;overflow:clip;
+      transition:block-size .32s ease,opacity .28s ease,content-visibility .32s allow-discrete
+    }
+    .pid details[open]::details-content{block-size:auto;opacity:1}
+    @media(min-width:801px){
+      .pid .pid-about-nav details::details-content{overflow:visible}
+    }
+  }
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete){
+    .pid .pid-faq .pid-answer{
+      interpolate-size:allow-keywords;block-size:auto;overflow:clip;opacity:1;
+      transition:block-size .32s ease,padding-block-end .32s ease,opacity .28s ease,display .32s allow-discrete
+    }
+    .pid .pid-faq .pid-answer[hidden]{display:none;block-size:0;padding-block-end:0;opacity:0}
+    @starting-style{
+      .pid .pid-faq .pid-answer:not([hidden]){block-size:0;padding-block-end:0;opacity:0}
+    }
+  }
+}
+
+/* Only defer decorative backgrounds. The sections retain their full layout. */
+@media screen {
+  .defer-art #pid-products:not(.art-ready)::before,
+  .defer-art #pid-products:not(.art-ready)::after,
+  .defer-art #pid-products:not(.art-ready) .products-shell::after,
+  .defer-art #pid-purpose:not(.art-ready),
+  .defer-art #pid-purpose:not(.art-ready)::before,
+  .defer-art #pid-purpose:not(.art-ready)::after,
+  .defer-art #pid-purpose:not(.art-ready) .purpose-slide-layer,
+  .defer-art #pid-purpose:not(.art-ready) .purpose-independent-frame,
+  .defer-art #goals-main .goals-pair:not(.art-ready) section::before {background-image:none!important}
+}
+
+.pid :is(a,button,summary,input,textarea,select):focus-visible{outline:3px solid #12639c;outline-offset:3px;box-shadow:0 0 0 3px white}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,html{scroll-behavior:auto}
+ .pid :is(a,button,summary){transition:none}
+}
+.pid-dialog .pid-search-submit{display:block;margin:0 auto 12px 0;padding:8px 18px;font:inherit;font-weight:700;color:white;background:linear-gradient(120deg,#067857,#0c6171);border:0;border-radius:var(--pid-radius-sm);cursor:pointer}
+.pid-dialog .pid-search-submit:hover{background:#075e50}

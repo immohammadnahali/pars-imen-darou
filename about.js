@@ -35,7 +35,7 @@ function updateHeader() {
   scrollQueued = false;
   const y = scrollY, delta = y - previousY;
   previousY = y;
-  if (y < 90 || header.querySelector(':focus-visible') || navigation?.classList.contains('is-open')) {
+  if (y < 90 || header.querySelector(':focus-visible, .pid-mega-trigger[aria-expanded=true], .pid-about-nav details[open]') || navigation?.classList.contains('is-open')) {
     travel = 0; revealHeader(); return;
   }
   const direction = Math.sign(delta);
@@ -53,6 +53,7 @@ document.addEventListener('keydown', event => { if (event.key === 'Tab') revealH
 header.addEventListener('focusin', revealHeader);
 
 document.querySelectorAll('.research-details').forEach(details => {
+  if (CSS.supports('selector(details::details-content)') && CSS.supports('interpolate-size: allow-keywords')) return;
   const summary = details.querySelector('summary');
   let animation;
   let expanding = details.open;

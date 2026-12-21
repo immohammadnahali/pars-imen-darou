@@ -28,11 +28,11 @@
 .pid .pid-hero .pid-hero-copy h2 { font-size:42px; line-height:1.6; color:#0b4058; }
 .pid .pid-hero .pid-hero-copy > .elementor-widget-heading { align-self:stretch; }
 .pid .pid-hero .pid-hero-copy > .elementor-widget-text-editor:not(.pid-eyebrow) { margin-top:14px; align-self:stretch; }
-.pid .pid-hero .pid-hero-copy p { font-size:18px; line-height:30px; max-width:none; color:#30566a; }
+.pid .pid-hero .pid-hero-copy p { font-size:var(--pid-size-lg); line-height:30px; max-width:none; color:#30566a; }
 .pid .pid-hero .pid-hero-copy > .elementor-widget-button { margin-top:20px; }
 .pid .pid-hero .pid-hero-copy .elementor-button {
-  min-width:195px; min-height:56px; padding:10px 24px; font-size:18px; line-height:30px;
-  flex-direction:row-reverse; gap:12px; border:1px solid #ffffff91; border-radius:32px;
+  min-width:195px; min-height:56px; padding:10px 24px; font-size:var(--pid-size-lg); line-height:30px;
+  flex-direction:row-reverse; gap:var(--pid-space-3); border:1px solid #ffffff91; border-radius:32px;
   background:linear-gradient(155deg,#0c9b61eb,#00884ddd 75%);
   box-shadow:inset 0 1px 1px #ffffff55,inset 0 -1px 2px #00694420,0 4px 10px #087c4510;
   backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
@@ -41,8 +41,8 @@
 .pid .pid-hero .pid-hero-copy .elementor-button::after { margin:0; font-size:25px; font-weight:400; }
 .pid .pid-hero .pid-hero-copy .elementor-button:hover { background:linear-gradient(155deg,#11a36a,#00844c); box-shadow:inset 0 1px 2px #ffffff70,0 6px 14px #087c4520; transform:translateY(-1px); }
 .pid .pid-hero .pid-hero-controls [data-hero] {
-  top:288px; width:54px; height:54px; color:#108c73; border:1px solid #ffffffb8;
-  background:linear-gradient(145deg,#ffffffd9,#f4ffff82 65%,#e8f6f5b3);
+  top:288px; width:54px; height:54px; color:#108c73; border:1px solid var(--pid-white-72);
+  background:linear-gradient(145deg,var(--pid-white-85),#f4ffff82 65%,#e8f6f5b3);
   box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #73aaa31c,0 3px 5px #325f6a19;
   backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
   transition:background .24s ease,box-shadow .24s ease;
@@ -63,7 +63,7 @@
  .pid .pid-hero .pid-hero-copy h1 { font-size:40px; }
  .pid .pid-hero .pid-hero-copy h2 { font-size:34px; }
  .pid .pid-hero .pid-hero-copy p { font-size:15px; line-height:26px; }
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:14px; }
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:var(--pid-size-sm); }
  .pid .pid-hero .pid-hero-controls [data-hero] { top:260px; }
  .pid .pid-hero .pid-dots { bottom:32px; }
  .pid .pid-hero .pid-hero-controls .pid-pause { bottom:34px; }
@@ -73,9 +73,9 @@
  .pid .pid-hero .pid-hero-photo { height:520px; }
  .pid .pid-hero .pid-hero-copy { padding:45px 14% 85px 4%; }
  .pid .pid-hero .pid-hero-copy h1,.pid .pid-hero .pid-hero-copy h2 { font-size:32px; line-height:1.6; }
- .pid .pid-hero .pid-hero-copy p { font-size:14px; line-height:26px; }
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:12px; white-space:normal; line-height:22px; }
- .pid .pid-hero .pid-hero-copy .elementor-button { min-width:160px; font-size:16px; }
+ .pid .pid-hero .pid-hero-copy p { font-size:var(--pid-size-sm); line-height:26px; }
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:var(--pid-size-xs); white-space:normal; line-height:22px; }
+ .pid .pid-hero .pid-hero-copy .elementor-button { min-width:160px; font-size:var(--pid-body-size); }
  .pid .pid-hero .pid-hero-controls [data-hero] { top:230px; width:44px; height:44px; }
  .pid .pid-hero .pid-dots { left:62%; bottom:20px; }
  .pid .pid-hero .pid-hero-controls .pid-pause { left:calc(62% + 130px); bottom:22px; }
@@ -84,7 +84,7 @@
  .pid .pid-hero .pid-slide { grid-template-columns:1fr; min-height:0; height:auto; }
  .pid .pid-hero .pid-hero-photo { grid-row:1; height:300px; }
  .pid .pid-hero .pid-hero-copy { grid-row:2; padding:15px 7% 85px; }
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:14px; }
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p { font-size:var(--pid-size-sm); }
  .pid .pid-hero .pid-hero-copy h1 { font-size:34px; }
  .pid .pid-hero .pid-hero-copy p { font-size:15px; line-height:28px; }
  .pid .pid-hero .pid-hero-controls [data-hero] { top:140px; }
@@ -122,16 +122,16 @@
  font-size:48px;line-height:68px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
 }
 .pid .pid-hero .pid-slide:not(:first-child) .pid-hero-copy h2 {font-size:38px;}
-.pid .pid-hero .pid-hero-copy p {font-size:18px;line-height:28px;}
+.pid .pid-hero .pid-hero-copy p {font-size:var(--pid-size-lg);line-height:28px;}
 .pid .pid-hero .pid-hero-copy > .elementor-widget-text-editor:not(.pid-eyebrow) p {
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
 }
-.pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:18px;line-height:28px;}
-.pid .pid-hero .pid-hero-copy .elementor-button {min-width:178px;min-height:48px;height:48px;padding:7px 21px;font-size:16px;line-height:30px;}
+.pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:var(--pid-size-lg);line-height:28px;}
+.pid .pid-hero .pid-hero-copy .elementor-button {min-width:178px;min-height:48px;height:48px;padding:7px 21px;font-size:var(--pid-body-size);line-height:30px;}
 .pid .pid-hero .pid-hero-copy .elementor-button::after {font-size:22px;}
 .pid .pid-hero .pid-hero-copy .elementor-button:hover {transform:none;}
 .pid .pid-hero .pid-hero-controls [data-hero] {
- top:265px;width:42px;height:42px;background:linear-gradient(145deg,#ffffffc9,#f0fcfc80);
+ top:265px;width:42px;height:42px;background:linear-gradient(145deg,var(--pid-white-79),#f0fcfc80);
  box-shadow:inset 0 1px 1px #fff,0 2px 4px #325f6a12;
 }
 .pid .pid-hero .pid-hero-controls [data-hero="prev"] {right:2.5%;left:auto;}
@@ -144,7 +144,7 @@
 /* Only the category row directly following this Hero. */
 .pid .pid-hero + .pid-categories {
  width:min(1500px,88%);margin:0 auto;padding:12px 0 24px;
- grid-template-columns:repeat(7,minmax(0,1fr));gap:24px;overflow:visible;
+ grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--pid-space-6);overflow:visible;
 }
 .pid .pid-hero + .pid-categories .pid-category {gap:10px;min-width:0;}
 .pid .pid-hero + .pid-categories .pid-orb {width:146px;height:146px;padding:34px;filter:none;box-shadow:0 3px 7px #337a8b0d;}
@@ -156,7 +156,7 @@
  .pid .pid-hero .pid-slide .pid-hero-copy h1 {font-size:38px;}
  .pid .pid-hero .pid-slide .pid-hero-copy h2 {font-size:32px;}
  .pid .pid-hero .pid-hero-copy p {font-size:15px;}
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:14px;}
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:var(--pid-size-sm);}
  .pid .pid-hero + .pid-categories .pid-orb {width:126px;height:126px;padding:28px;}
  .pid .pid-hero + .pid-categories .pid-orb img {width:70px;height:70px;}
 }
@@ -164,13 +164,13 @@
  .pid .pid-hero .pid-slide {grid-template-columns:44% 56%;height:520px;min-height:520px;}
  .pid .pid-hero .pid-hero-photo {height:520px;}
  .pid .pid-hero .pid-hero-copy {height:520px;padding:40px 20% 70px 4%;grid-template-rows:40px 112px 130px 48px;}
- .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {font-size:30px;line-height:56px;}
- .pid .pid-hero .pid-hero-copy p {font-size:14px;line-height:26px;-webkit-line-clamp:5;}
+ .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {font-size:var(--pid-size-2xl);line-height:56px;}
+ .pid .pid-hero .pid-hero-copy p {font-size:var(--pid-size-sm);line-height:26px;-webkit-line-clamp:5;}
  .pid .pid-hero .pid-hero-copy > .elementor-widget-text-editor:not(.pid-eyebrow) p {-webkit-line-clamp:5;}
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:12px;line-height:20px;white-space:normal;}
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:var(--pid-size-xs);line-height:20px;white-space:normal;}
  .pid .pid-hero .pid-dots {top:464px;left:60%;}
  .pid .pid-hero .pid-hero-controls .pid-pause {top:468px;left:calc(60% + 120px);}
- .pid .pid-hero + .pid-categories {width:94%;gap:12px;}
+ .pid .pid-hero + .pid-categories {width:94%;gap:var(--pid-space-3);}
  .pid .pid-hero + .pid-categories .pid-orb {width:90px;height:90px;padding:20px;}
  .pid .pid-hero + .pid-categories .pid-orb img {width:50px;height:50px;}
  .pid .pid-hero + .pid-categories .pid-category-label .elementor-button {font-size:13px;line-height:22px;}
@@ -179,10 +179,10 @@
  .pid .pid-hero .pid-slide {grid-template-columns:1fr;grid-template-rows:280px 476px;height:756px;min-height:756px;}
  .pid .pid-hero .pid-hero-photo {height:280px;grid-row:1;}
  .pid .pid-hero .pid-hero-copy {grid-row:2;height:476px;padding:18px 7% 70px;grid-template-rows:28px 112px 160px 48px;}
- .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {font-size:30px;line-height:56px;}
+ .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {font-size:var(--pid-size-2xl);line-height:56px;}
  .pid .pid-hero .pid-hero-copy p {font-size:15px;line-height:26px;}
  .pid .pid-hero .pid-hero-copy > .elementor-widget-text-editor:not(.pid-eyebrow) p {-webkit-line-clamp:6;}
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:14px;line-height:28px;}
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:var(--pid-size-sm);line-height:28px;}
  .pid .pid-hero .pid-hero-controls [data-hero] {top:130px;}
  .pid .pid-hero .pid-dots {top:auto;bottom:16px;left:calc(50% - 72px);}
  .pid .pid-hero .pid-hero-controls .pid-pause {top:auto;bottom:20px;left:calc(50% + 48px);}
@@ -223,10 +223,10 @@
 .pid .pid-hero .pid-slide:nth-child(4) .pid-hero-photo::before {background-position:76% 78%;opacity:.48;}
 .pid .pid-hero .pid-slide:nth-child(5) .pid-hero-photo::before {background-position:88% 54%;opacity:.58;}
 .pid .pid-hero + .pid-categories {
- width:min(1500px,88%);padding:10px 0 20px;gap:24px;align-items:start;
+ width:min(1500px,88%);padding:10px 0 20px;gap:var(--pid-space-6);align-items:start;
 }
 .pid .pid-hero + .pid-categories .pid-category {
- display:grid;grid-template-rows:152px auto;justify-items:center;align-items:start;gap:8px;
+ display:grid;grid-template-rows:152px auto;justify-items:center;align-items:start;gap:var(--pid-space-2);
 }
 .pid .pid-hero + .pid-categories .pid-orb {
  width:152px;height:152px;padding:0;border:0;position:relative;isolation:isolate;
@@ -263,7 +263,7 @@
  .pid .pid-hero + .pid-categories .pid-category {grid-template-rows:116px auto;}
  .pid .pid-hero + .pid-categories .pid-orb {width:116px;height:116px;}
  .pid .pid-hero + .pid-categories .pid-orb img {width:60px;height:60px;}
- .pid .pid-hero + .pid-categories .pid-category-label .elementor-button {font-size:14px;line-height:24px;}
+ .pid .pid-hero + .pid-categories .pid-category-label .elementor-button {font-size:var(--pid-size-sm);line-height:24px;}
 }
 
 
@@ -283,26 +283,26 @@
  .pid .pid-hero .pid-hero-copy {
   height:var(--hero-visible-height);min-height:0;
   padding:24px 20% 52px 5%;
-  grid-template-rows:24px 100px 96px 44px;gap:8px;
+  grid-template-rows:24px 100px 96px 44px;gap:var(--pid-space-2);
  }
  .pid .pid-hero .pid-slide .pid-hero-copy h1,
  .pid .pid-hero .pid-slide .pid-hero-copy h2,
  .pid .pid-hero .pid-slide:not(:first-child) .pid-hero-copy h2 {
   font-size:36px;line-height:50px;
  }
- .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:14px;line-height:24px;}
+ .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:var(--pid-size-sm);line-height:24px;}
  .pid .pid-hero .pid-hero-copy p {font-size:15px;line-height:24px;}
  .pid .pid-hero .pid-hero-copy > .elementor-widget-text-editor:not(.pid-eyebrow) p {-webkit-line-clamp:4;}
  .pid .pid-hero .pid-hero-copy .elementor-button {height:44px;min-height:44px;padding:5px 21px;}
  .pid .pid-hero .pid-hero-controls [data-hero] {top:45%;}
  .pid .pid-hero .pid-dots {top:auto;bottom:8px;}
  .pid .pid-hero .pid-hero-controls .pid-pause {top:auto;bottom:12px;}
- .pid .pid-hero + .pid-categories {padding:10px 0 20px;gap:24px;}
- .pid .pid-hero + .pid-categories .pid-category {grid-template-rows:126px auto;gap:8px;}
+ .pid .pid-hero + .pid-categories {padding:10px 0 20px;gap:var(--pid-space-6);}
+ .pid .pid-hero + .pid-categories .pid-category {grid-template-rows:126px auto;gap:var(--pid-space-2);}
  .pid .pid-hero + .pid-categories .pid-orb {width:126px;height:126px;}
  .pid .pid-hero + .pid-categories .pid-orb img {width:64px;height:64px;}
  .pid .pid-hero + .pid-categories .pid-category-label .elementor-button {
-  min-height:56px;font-size:16px;line-height:28px;overflow:visible;
+  min-height:56px;font-size:var(--pid-body-size);line-height:28px;overflow:visible;
  }
 }
 
@@ -377,7 +377,7 @@
  .pid .pid-hero .pid-hero-photo {height:260px;}
 }
 /* Responsive opening viewport and restored botanical background. */
-.pid > section.pid-hero.pid-hero {
+.pid > :where(#home-main) > section.pid-hero.pid-hero {
  min-height:max(550px,var(--hero-screen-space,calc(100svh - 282px)));
  background:transparent;
 }
@@ -387,7 +387,7 @@
  align-items:center;
 }
 .pid .pid-hero .pid-hero-photo {height:clamp(540px,calc(var(--hero-screen-space,580px) - 12px),780px);align-self:start;}
-.pid .pid-hero .pid-hero-photo::after {filter:drop-shadow(0 0 3px #ffffffed) drop-shadow(0 0 10px #6be2c7b3) drop-shadow(0 4px 16px #25b4c26b);}
+.pid .pid-hero .pid-hero-photo::after {filter:drop-shadow(0 0 3px var(--pid-white-93)) drop-shadow(0 0 10px #6be2c7b3) drop-shadow(0 4px 16px #25b4c26b);}
 .pid .pid-hero .pid-hero-copy {align-self:center;translate:none;height:auto;min-height:0;grid-template-rows:auto auto auto auto;gap:14px;padding-block:38px 72px;}
 .pid .pid-hero .pid-hero-copy > .elementor-widget-heading,
 .pid .pid-hero .pid-hero-copy > .pid-eyebrow,
@@ -402,15 +402,15 @@
  .pid .pid-hero .pid-hero-photo {height:520px;}
 }
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero {min-height:var(--hero-screen-space,calc(100svh - 66px));background-position:70% bottom;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero {min-height:var(--hero-screen-space,calc(100svh - 66px));background-position:70% bottom;}
  .pid .pid-hero .pid-slide {height:auto;min-height:var(--hero-screen-space,calc(100svh - 66px));grid-template-rows:clamp(230px,33svh,310px) auto;}
  .pid .pid-hero .pid-hero-photo {height:clamp(230px,33svh,310px);}
- .pid .pid-hero .pid-hero-copy {height:auto;padding:22px 7% 78px;gap:12px;}
- .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {line-height:1.65;font-size:30px;}
+ .pid .pid-hero .pid-hero-copy {height:auto;padding:22px 7% 78px;gap:var(--pid-space-3);}
+ .pid .pid-hero .pid-slide .pid-hero-copy h1,.pid .pid-hero .pid-slide .pid-hero-copy h2 {line-height:1.65;font-size:var(--pid-size-2xl);}
  .pid .pid-hero .pid-hero-controls [data-hero] {top:120px;}
 }
 /* A soft light field keeps the supplied botanical art behind readable copy. */
-.pid > section.pid-hero.pid-hero {
+.pid > :where(#home-main) > section.pid-hero.pid-hero {
  background:transparent;
 }
 @media(max-width:600px) {
@@ -420,7 +420,7 @@
 }
 
 /* Restore the shared cloud atmosphere; keep the supplied motifs as faint accents. */
-.pid > section.pid-hero.pid-hero::before {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {
  content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:url('assets/hero-botanical-enhanced.webp') right bottom / min(620px,58vw) auto no-repeat;
  opacity:.09;
@@ -429,22 +429,22 @@
  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 78%);
 }
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero::before {background-size:420px auto;opacity:.065;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::before {background-size:420px auto;opacity:.065;}
 }
 
 /* Reference palette: translucent turquoise, luminous blue, emerald edge. */
 .pid .pid-hero .pid-hero-photo::after {background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201177%20560%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%22.2%22%3E%3Cstop%20stop-color%3D%22%230051c7%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23009fe3%22/%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23c4fbff%22/%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%2354cfc2%22/%3E%3Cstop%20offset%3D%22.83%22%20stop-color%3D%22%230089dc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5ffff%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.3%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d5ffff%22/%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%238edcdd%22%20stop-opacity%3D%22.85%22/%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23087c45%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2316a35d%22/%3E%3Cstop%20offset%3D%22.85%22%20stop-color%3D%22%239be4d4%22%20stop-opacity%3D%22.9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eeffff%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22l%22%3E%3Cstop%20stop-color%3D%22%23e6ffff%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23c0faff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.8%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20fill%3D%22url%28%23b%29%22%20d%3D%22M0%20420C85%20467%20203%20501%20360%20524C549%20552%20729%20534%20903%20424C1085%20309%201187%20170%201158%200L1162%200C1193%20173%201092%20316%20913%20438C732%20544%20549%20570%20358%20542C198%20511%2082%20481%200%20447Z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%20447C82%20481%20198%20511%20358%20542C549%20570%20732%20544%20913%20438C731%20551%20548%20580%20355%20555C195%20523%2078%20500%200%20480Z%22/%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22url%28%23l%29%22%3E%3Cpath%20stroke-width%3D%222%22%20d%3D%22M0%20420C85%20467%20203%20501%20360%20524C549%20552%20729%20534%20903%20424C1085%20309%201187%20170%201158%200%22/%3E%3Cpath%20stroke-width%3D%221%22%20d%3D%22M0%20447C82%20481%20198%20511%20358%20542C549%20570%20732%20544%20913%20438%22/%3E%3Cpath%20opacity%3D%22.6%22%20d%3D%22M0%20480C78%20500%20195%20523%20355%20555C548%20580%20731%20551%20913%20438%22/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;}
 
-.pid > section.pid-hero.pid-hero::before {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {
  background:url('assets/hero-molecules-enhanced.webp') center / cover no-repeat;
  opacity:.24;mask-image:none;-webkit-mask-image:none;
 }
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero::before {background-size:auto 100%;opacity:.19;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::before {background-size:auto 100%;opacity:.19;}
 }
-.pid > section.pid-hero.pid-hero::before {inset:0;width:auto;height:auto;max-width:none;transform:none;border-radius:0;background-position:center;background-size:cover;}
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {inset:0;width:auto;height:auto;max-width:none;transform:none;border-radius:0;background-position:center;background-size:cover;}
 /* One continuous molecular field across Hero and its glass category row. */
-.pid > section.pid-hero.pid-hero::before {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {
  inset:0 0 calc(-1 * var(--hero-category-height,222px));
  background:url('assets/hero-molecules-enhanced.webp') center / 100% 100% no-repeat;
  opacity:.48;
@@ -452,14 +452,14 @@
 .pid .pid-hero + .pid-categories {background:transparent;}
 .pid .pid-hero + .pid-categories::before {background:none;}
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero::before {opacity:.38;background-size:auto 100%;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::before {opacity:.38;background-size:auto 100%;}
 }
 /* Place the sharp molecular accent in the gap below the Hero CTA. */
-.pid > section.pid-hero.pid-hero::before {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {
  background:none;
  opacity:1;
 }
-.pid > section.pid-hero.pid-hero::after {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::after {
  content:"";display:block;position:absolute;pointer-events:none;z-index:-1;
  top:auto;bottom:4px;right:3%;left:auto;width:31%;height:100px;
  background:url('assets/hero-molecules-enhanced.webp') right top / 240% auto no-repeat;
@@ -467,28 +467,28 @@
  mask-image:linear-gradient(0deg,transparent,#000 24%,#000 80%,transparent);
  -webkit-mask-image:linear-gradient(0deg,transparent,#000 24%,#000 80%,transparent);
 }
-.pid > section.pid-hero.pid-hero::before {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {
  background:url('assets/hero-molecules-enhanced.webp') left bottom / 100% 100% no-repeat;
  opacity:.4;
  mask-image:linear-gradient(90deg,#000,transparent 45%);
  -webkit-mask-image:linear-gradient(90deg,#000,transparent 45%);
 }
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero::after {right:5%;width:70%;height:65px;bottom:2px;opacity:.16;}
- .pid > section.pid-hero.pid-hero::before {opacity:.3;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::after {right:5%;width:70%;height:65px;bottom:2px;opacity:.16;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::before {opacity:.3;}
 }
-.pid > section.pid-hero.pid-hero::after {
+.pid > :where(#home-main) > section.pid-hero.pid-hero::after {
  background-size:auto 270%;background-position:right top;
  mask-image:radial-gradient(ellipse at 68% 45%,#000 25%,transparent 75%);
  -webkit-mask-image:radial-gradient(ellipse at 68% 45%,#000 25%,transparent 75%);
 }
 
 /* Logo green woven through the cyan frame; visible, soft molecular field. */
-.pid > section.pid-hero.pid-hero::after {opacity:.29;height:120px;bottom:4px;}
-.pid > section.pid-hero.pid-hero::before {opacity:.48;}
+.pid > :where(#home-main) > section.pid-hero.pid-hero::after {opacity:.29;height:120px;bottom:4px;}
+.pid > :where(#home-main) > section.pid-hero.pid-hero::before {opacity:.48;}
 @media(max-width:600px) {
- .pid > section.pid-hero.pid-hero::after {opacity:.22;height:90px;}
- .pid > section.pid-hero.pid-hero::before {opacity:.36;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::after {opacity:.22;height:90px;}
+ .pid > :where(#home-main) > section.pid-hero.pid-hero::before {opacity:.36;}
  .pid .pid-hero + .pid-categories .pid-category:first-child {display:none;}
  .pid .pid-hero + .pid-categories {grid-template-columns:repeat(2,minmax(0,1fr));}
 }

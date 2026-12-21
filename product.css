@@ -290,3 +290,8 @@
 
 #profile-loading:not([hidden]){min-height:100svh;padding-top:48px}
 #profile-loading::before{content:'';display:block;height:55svh;border-radius:32px;background:linear-gradient(115deg,#ffffff80,#c6ece44d,#ffffff80);border:1px solid #fff9}
+
+.profile-papers{margin-block:28px;border-radius:22px;border:1px solid #c6e4dc;padding:20px 24px;background:linear-gradient(125deg,#eefaf7,#fff)}
+.profile-papers h2{font-size:22px;color:var(--pid-blue);margin:0 0 10px}
+.profile-papers a{min-height:48px;padding-block:10px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#08694a;font-weight:650;font-size:15px;border-top:1px solid #d5e9e3}
+.profile-papers a:hover{text-decoration:underline;text-underline-offset:5px}

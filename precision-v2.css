@@ -34,7 +34,7 @@
 }
 .pid .pid-categories .pid-orb::before, .pid .pid-categories .pid-orb::after { display: none; }
 .pid .pid-category:hover .pid-orb { transform: scale(1.035); box-shadow: 0 4px 16px #3c9c952b; }
-.pid .pid-category:hover .pid-category-label .elementor-button { color: #087c45; }
+.pid .pid-category:hover .pid-category-label .elementor-button { color: var(--pid-green); }
 .pid .pid-purpose::before { display: none; }
 .pid .pid-organic-photo { height: 450px; }
 .pid .pid-organic-photo::before { background-image: url('assets/purpose-v2-frame.svg'); }
@@ -80,14 +80,14 @@
 /* V2.2: reference reconstruction limited to header, hero and categories. */
 .pid .pid-header { padding-inline:3.5%; }
 .pid .pid-header .pid-navigation nav { gap:clamp(19px,2vw,38px); }
-.pid .pid-header .pid-navigation nav a { color:#21485b; font-size:14px; }
-.pid .pid-header .pid-navigation nav a:first-child { color:#087c45; }
+.pid .pid-header .pid-navigation nav a { color:#21485b; font-size:var(--pid-size-sm); }
+.pid .pid-header .pid-navigation nav a:first-child { color:var(--pid-green); }
 .pid .pid-hero .pid-hero-copy h1 { color:#0b4058; }
 .pid .pid-hero .pid-hero-copy p { max-width:470px; }
 .pid .pid-hero .pid-hero-controls [data-hero] { background:#f7ffffe8; color:#088b63; }
 .pid .pid-categories .pid-orb { background:url('assets/sphere-v2.svg') center / 100% 100% no-repeat; }
 @media(min-width:1101px){.pid .pid-hero .pid-slide {grid-template-columns:36% 64%;} .pid .pid-hero .pid-hero-copy {padding:40px 16% 85px 5%;}}
-@media(max-width:800px){.pid .pid-header .pid-navigation nav {gap:0;}.pid .pid-header .pid-navigation nav a {font-size:16px;}}
+@media(max-width:800px){.pid .pid-header .pid-navigation nav {gap:0;}.pid .pid-header .pid-navigation nav a {font-size:var(--pid-body-size);}}
 @media(min-width:1500px){
  .pid .pid-header .pid-brand {width:260px;flex-basis:260px;}
  .pid .pid-categories {width:min(1500px,88%);}
@@ -95,7 +95,7 @@
  .pid .pid-categories .pid-orb img {width:78px;height:78px;}
  .pid .pid-categories .pid-category-label .elementor-button {font-size:17px;}
  .pid .pid-hero .pid-hero-copy h1 {font-size:52px;}
- .pid .pid-hero .pid-hero-copy p {font-size:18px;}
+ .pid .pid-hero .pid-hero-copy p {font-size:var(--pid-size-lg);}
  .pid .pid-hero .pid-hero-copy .pid-eyebrow p {font-size:15px;}
 }
 /* V2.3 header-only alignment against the 1839px reference. */
@@ -103,8 +103,8 @@
  .pid .pid-header {padding-inline:3.4%;gap:0;}
  .pid .pid-header .pid-brand {width:288px;flex-basis:288px;}
  .pid .pid-header .pid-navigation nav {gap:clamp(25px,2.15vw,40px);}
- .pid .pid-header .pid-navigation nav a {font-size:14px;font-weight:600;color:#254b5d;}
- .pid .pid-header .pid-navigation nav a:first-child {color:#087c45;}
+ .pid .pid-header .pid-navigation nav a {font-size:var(--pid-size-sm);font-weight:600;color:#254b5d;}
+ .pid .pid-header .pid-navigation nav a:first-child {color:var(--pid-green);}
  .pid .pid-header .pid-tools {font-size:15px;gap:13px;}
  .pid .pid-header .pid-tools svg {width:22px;height:22px;}
 }
@@ -113,7 +113,7 @@
  .pid .pid-header .pid-navigation {position:absolute;left:28.06%;width:40.45%;margin:0;}
  .pid .pid-header .pid-navigation nav {justify-content:space-between;gap:0;}
  .pid .pid-header .pid-navigation nav a {font-size:clamp(13px,.9vw,16.5px);}
- .pid .pid-header .pid-tools {position:absolute;left:4.15%;top:50%;transform:translateY(-50%);font-size:16px;}
+ .pid .pid-header .pid-tools {position:absolute;left:4.15%;top:50%;transform:translateY(-50%);font-size:var(--pid-body-size);}
  .pid .pid-header .pid-brand {width:288px;flex-basis:288px;}
  .pid .pid-header .pid-brand-logo a {display:block;position:relative;width:288px;height:82px;}
  .pid .pid-header .pid-brand-logo img {opacity:0;height:100%;width:100%;}

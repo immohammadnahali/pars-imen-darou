@@ -19,3 +19,19 @@
   document.fonts.ready.then(update);
   update();
 })();
+
+// Keep the CTA on a shared baseline while headings wrap at different widths.
+(() => {
+  const hero = document.querySelector('.pid-hero');
+  if (!hero) return;
+  const copies = [...hero.querySelectorAll('.pid-hero-copy')];
+  function alignButtons() {
+    hero.style.removeProperty('--hero-copy-height');
+    const height = Math.max(...copies.map(copy => copy.offsetHeight));
+    hero.style.setProperty('--hero-copy-height', height + 'px');
+  }
+  const observer = new ResizeObserver(alignButtons);
+  copies.forEach(copy => Array.from(copy.children).forEach(el => observer.observe(el)));
+  document.fonts.ready.then(alignButtons);
+  window.addEventListener('resize', alignButtons);
+})();

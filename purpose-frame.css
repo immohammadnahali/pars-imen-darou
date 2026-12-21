@@ -1,5 +1,5 @@
 /* Separate image aperture and immutable transparent foreground frame. */
-.pid > #pid-purpose {
+.pid > :where(#home-main) > #pid-purpose {
  background-image:linear-gradient(to bottom,#eff9f8 0%,#eff9f8 calc(100vw * .35),#eff9f800 calc(100vw * .40)),url('assets/purpose-reference/background-hq.webp');
 }
 .pid #pid-purpose .purpose-slide-layer,

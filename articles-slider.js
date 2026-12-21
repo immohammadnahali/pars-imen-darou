@@ -29,7 +29,7 @@
       if (!reduced.matches) [...track.children].forEach(card => card.animate([
         { opacity: .65, transform: `translateX(${direction * 24}px)` },
         { opacity: 1, transform: 'translateX(0)' }
-      ], { duration: 260, easing: 'ease-out' }));
+      ], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' }));
       sync();
       return;
     }

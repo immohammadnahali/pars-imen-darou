@@ -2,14 +2,16 @@
  'use strict';
  const root=document.getElementById('pid-products');
  if(!root)return;
- const data=window.pidProductsData;
+ const bySlug=new Map(window.pidProductsData.map(item=>[item.slug,item]));
  const cards=[...root.querySelectorAll('.products-card')];
+ const data=cards.map(card=>bySlug.get(card.dataset.slug));
+ const groups=new Map([...root.querySelectorAll('[data-product-category]')].map(a=>[a.dataset.productCategory,a.textContent.trim()]));
  const carousel=root.querySelector('.products-carousel');
  const stage=root.querySelector('.products-stage');
  const status=root.querySelector('.products-status');
  const dialog=root.querySelector('.products-dialog');
  let active=0,start=null;
- const categoryOf = index => data[index].category || 'طیور';
+ const categoryOf = index => groups.get(data[index].group);
  let members = data.map((_, index) => index).filter(index => categoryOf(index) === categoryOf(0));
  const relative = offset => members[(members.indexOf(active) + offset + members.length) % members.length];
  cards.forEach((card,i)=>{
@@ -19,21 +21,20 @@
    dialog.querySelector('p').textContent=data[i].description;
    dialog.querySelector('ul').replaceChildren(...data[i].benefits.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
    const link = dialog.querySelector('a');
-   link.href = data[i].url || 'contact.html';
-   link.textContent = data[i].url ? 'مشاهدهٔ صفحهٔ محصول ↗' : 'دریافت اطلاعات تکمیلی از شرکت ←';
+   link.href = 'product.html?product=' + card.dataset.slug;
+   link.textContent = 'مشاهدهٔ مشخصات محصول ←';
    dialog.showModal();
   });
  });
  function sizeStage(){
   // Reserve the tallest complete product before painting; slide changes never resize the section.
-  cards.forEach(card=>{card.style.height='';});
-  let height=0;
+  // Batch reads and writes to avoid forcing layout for every card.
+  cards.forEach(card=>{card.style.height='';card.classList.add('is-active');});
+  const height=Math.max(...cards.map(card=>card.offsetHeight));
   cards.forEach((card,i)=>{
-   card.classList.toggle('is-active',true);
-   height=Math.max(height,card.offsetHeight);
    card.classList.toggle('is-active',i===active);
+   card.style.height=height+'px';
   });
-  cards.forEach((card,i)=>{card.style.height=`${height}px`;});
   stage.style.height=`${Math.ceil(height+48)}px`;
  }
  function show(index){
@@ -52,7 +53,7 @@
   status.textContent=`${(members.indexOf(active)+1).toLocaleString('fa-IR')} از ${members.length.toLocaleString('fa-IR')} · ${data[active].name}`;
   root.querySelectorAll('[data-product-start]').forEach(link => {
    const category = categoryOf(active);
-   const linkCategory = categoryOf(Number(link.dataset.productStart));
+   const linkCategory = groups.get(link.dataset.productCategory);
    const selected = linkCategory === category;
    if (selected) link.setAttribute('aria-current', 'true');
    else link.removeAttribute('aria-current');
@@ -62,7 +63,7 @@
   link.addEventListener('click', event => {
    event.preventDefault();
    resetDrag();
-   const index = Number(link.dataset.productStart);
+   const index = data.findIndex(item=>item.group===link.dataset.productCategory);
    members = data.map((_, i) => i).filter(i => categoryOf(i) === categoryOf(index));
    show(index);
   });

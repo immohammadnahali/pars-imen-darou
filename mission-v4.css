@@ -6,17 +6,17 @@
 .pid .pid-mission-v4 .mission-copy {direction:rtl;padding:12px 30px 12px 10px;background:#f8fbfa9c;border-right:2px solid #d8e9e8;border-radius:0 0 24px 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:9px;}
 .pid .pid-mission-v4 .mission-label {font-size:15px;color:#318c70;font-weight:700;}
 .pid .pid-mission-v4 .mission-label::before {content:"";display:inline-block;width:24px;height:2px;background:#318c70;margin-left:10px;vertical-align:middle;}
-.pid .pid-mission-v4 h2 {font-size:24px;line-height:1.55;color:#15526b;font-weight:800;}
+.pid .pid-mission-v4 h2 {font-size:var(--pid-size-xl);line-height:1.55;color:#15526b;font-weight:800;}
 .pid .pid-mission-v4 .mission-description {font-size:13px;line-height:1.9;color:#456d7d;max-width:340px;}
 .pid .pid-mission-v4 .mission-more {color:#2e9175;font-size:15px;font-weight:700;margin-top:auto;display:flex;gap:14px;align-items:center;}
-.pid .pid-mission-v4 .mission-card {direction:rtl;min-width:0;padding:18px 25px 22px;border-radius:24px;background:linear-gradient(135deg,#f8fbfae8,#eff7f4b0);}
+.pid .pid-mission-v4 .mission-card {direction:rtl;min-width:0;padding:18px 25px 22px;border-radius:var(--pid-radius-xl);background:linear-gradient(135deg,#f8fbfae8,#eff7f4b0);}
 .pid .pid-mission-v4 h3 {font-size:17px;color:#24556c;padding-bottom:18px;border-bottom:1px solid #e1ece9;}
 .pid .pid-mission-v4 .mission-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;}
 .pid .pid-mission-v4 .mission-stat {display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px;text-align:center;min-width:0;border-left:1px solid #d6e8e4;transition:background-color .22s ease,box-shadow .22s ease,transform .22s ease;}
 .pid .pid-mission-v4 .mission-stat:last-child {border-left:0;}
 .pid .pid-mission-v4 .mission-stat svg {width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;color:#268e78;transition:color .22s ease;}
 .pid .pid-mission-v4 .mission-stat:nth-child(odd) svg {color:#24759a;}
-.pid .pid-mission-v4 .mission-stat strong {font-size:24px;line-height:1.4;color:#15526b;}
+.pid .pid-mission-v4 .mission-stat strong {font-size:var(--pid-size-xl);line-height:1.4;color:#15526b;}
 .pid .pid-mission-v4 .mission-stat span {font-size:13px;color:#456d7d;line-height:1.7;}
 @media(hover:hover) and (pointer:fine) {
  .pid .pid-mission-v4 .mission-stat:hover {background:#e0f1e980;box-shadow:0 3px 8px #377c7310;transform:translateY(-2px);}
@@ -31,14 +31,14 @@
  .pid .pid-mission-v4 .mission-stat span {font-size:11px;}
 }
 @media(max-width:1100px) {
- .pid .pid-mission-v4 {width:92%;grid-template-columns:1fr 1fr;gap:20px;}
+ .pid .pid-mission-v4 {width:92%;grid-template-columns:1fr 1fr;gap:var(--pid-space-5);}
  .pid .pid-mission-v4 .mission-card {grid-column:1/-1;}
  .pid .pid-mission-v4 h2 {font-size:22px;}
 }
 @media(max-width:600px) {
- .pid .pid-mission-v4 {grid-template-columns:minmax(0,1fr);gap:16px;}
+ .pid .pid-mission-v4 {grid-template-columns:minmax(0,1fr);gap:var(--pid-space-4);}
  .pid .pid-mission-v4 .mission-photo {height:190px;}
- .pid .pid-mission-v4 .mission-copy {padding:18px;gap:12px;}
+ .pid .pid-mission-v4 .mission-copy {padding:18px;gap:var(--pid-space-3);}
  .pid .pid-mission-v4 .mission-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;}
  .pid .pid-mission-v4 .mission-stat:nth-child(2) {border-left:0;}
 }
@@ -46,13 +46,13 @@
  .pid .pid-mission-v4 .mission-stat,.pid .pid-mission-v4 .mission-stat svg {transition:none;}
  .pid .pid-mission-v4 .mission-stat:hover {transform:none;}
 }
-.pid .pid-mission-v4 {max-width:1580px;width:84%;border-radius:24px;background:transparent;}
+.pid .pid-mission-v4 {max-width:1580px;width:84%;border-radius:var(--pid-radius-xl);background:transparent;}
 .pid .pid-mission-v4 .mission-photo {height:200px;border-radius:26px;}
-.pid .pid-mission-v4 .mission-copy {border-radius:24px;border-right:0;padding:12px 22px;gap:7px;}
+.pid .pid-mission-v4 .mission-copy {border-radius:var(--pid-radius-xl);border-right:0;padding:12px 22px;gap:7px;}
 .pid .pid-mission-v4 h2 {font-size:21px;line-height:1.55;}
-.pid .pid-mission-v4 .mission-description {font-size:12px;line-height:1.8;}
+.pid .pid-mission-v4 .mission-description {font-size:var(--pid-size-xs);line-height:1.8;}
 .pid .pid-mission-v4 .mission-card {border-radius:26px;padding:16px 18px;}
-.pid .pid-mission-v4 h3 {font-size:16px;padding-bottom:12px;}
+.pid .pid-mission-v4 h3 {font-size:var(--pid-body-size);padding-bottom:12px;}
 .pid .pid-mission-v4 .mission-stats {margin-top:14px;}
 .pid .pid-mission-v4 .mission-stat svg {width:34px;height:34px;}
 .pid .pid-mission-v4 .mission-stat strong {font-size:22px;}
@@ -73,7 +73,7 @@
  content:"";position:absolute;inset:auto -12% -40px;height:80px;border:1px solid #fff9;border-radius:50%;
  background:linear-gradient(110deg,#26b08f12,#20a8c21f);z-index:-1;transform:rotate(-8deg);
 }
-.pid .pid-mission-v4 .mission-card h3 {font-size:18px;margin:0;padding:0 0 10px;color:#124d79;border-color:#1c8b9624;}
+.pid .pid-mission-v4 .mission-card h3 {font-size:var(--pid-size-lg);margin:0;padding:0 0 10px;color:#124d79;border-color:#1c8b9624;}
 .pid .pid-mission-v4 .mission-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-top:14px;}
 .pid .pid-mission-v4 .mission-stat {
  display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;
@@ -85,13 +85,13 @@
 .pid .pid-mission-v4 .mission-stat strong {font-size:13px;line-height:1.9;color:#164f73;white-space:normal;}
 .pid .pid-mission-v4 .mission-stat span {font-size:10px;line-height:1.85;color:#466d78;}
 .pid .pid-mission-v4 .mission-more {font-size:13px;margin-top:8px;min-height:36px;}
-.pid .pid-mission-v4 .mission-more:hover {color:#124d91;}
+.pid .pid-mission-v4 .mission-more:hover {color:var(--pid-blue);}
 @media(max-width:600px) {
  .pid .pid-mission-v4 .mission-card {padding:18px 14px;}
  .pid .pid-mission-v4 .mission-stats {gap:18px 12px;}
  .pid .pid-mission-v4 .mission-stat {grid-template-columns:24px minmax(0,1fr);gap:3px 6px;}
  .pid .pid-mission-v4 .mission-stat svg {width:23px;height:23px;}
- .pid .pid-mission-v4 .mission-stat strong {font-size:12px;}
+ .pid .pid-mission-v4 .mission-stat strong {font-size:var(--pid-size-xs);}
 }
 
 /* The mission and photograph share the same liquid-glass edge and proportions. */
@@ -109,11 +109,11 @@
  background:linear-gradient(135deg,#ffffffdf,#bcebe6b3);
  box-shadow:inset 0 2px 3px #fff,0 12px 26px #17617a22;
 }
-.pid .pid-mission-v4 .mission-photo img {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:20px;}
+.pid .pid-mission-v4 .mission-photo img {position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:var(--pid-radius-lg);}
 .pid .pid-mission-v4 .mission-photo:after {
- content:"";position:absolute;inset:6px;border-radius:20px;pointer-events:none;
+ content:"";position:absolute;inset:6px;border-radius:var(--pid-radius-lg);pointer-events:none;
  background:linear-gradient(135deg,#ffffff40,transparent 35%,transparent 75%,#caffee28);
- box-shadow:inset 0 1px 2px #ffffffc9;
+ box-shadow:inset 0 1px 2px var(--pid-white-79);
 }
 @media(max-width:600px) {
  .pid .pid-mission-v4 .mission-photo {height:200px;}
@@ -124,7 +124,7 @@
  border-radius:48% 12% 35% 12% / 23% 28% 22% 30%;
  border:1px solid #eaffff;
  background:linear-gradient(140deg,#0b559f 3%,#19b8d5 30%,#e0fffc 49%,#10aa7a 68%,#08794f);
- box-shadow:inset 0 2px 3px #ffffffc9,0 13px 25px #116b7c30;
+ box-shadow:inset 0 2px 3px var(--pid-white-79),0 13px 25px #116b7c30;
 }
 .pid .pid-mission-v4 .mission-photo img {
  inset:7px 8px 13px 14px;width:calc(100% - 22px);height:calc(100% - 20px);
@@ -140,7 +140,7 @@
 .pid .pid-mission-v4 .mission-copy,
 .pid .pid-mission-v4 .mission-card {
  border:1px solid #fff;
- background:linear-gradient(135deg,#ffffffed,#faffffb8 50%,#c6eae4b8);
+ background:linear-gradient(135deg,var(--pid-white-93),#faffffb8 50%,#c6eae4b8);
  box-shadow:inset 0 2px 3px #fff,inset 0 -1px 3px #65b5b547,0 0 0 1px #348d9b29,0 16px 30px #1259692b;
  backdrop-filter:blur(16px) saturate(130%);
  -webkit-backdrop-filter:blur(16px) saturate(130%);
