@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 116" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffedaa"/><stop offset="1" stop-color="#95ebce" stop-opacity=".18"/></linearGradient>
+  <linearGradient id="field"><stop stop-color="#78d8ef" stop-opacity="0"/><stop offset=".35" stop-color="#7fe0ef"/><stop offset=".68" stop-color="#83e9b5"/><stop offset="1" stop-color="#83e9b5" stop-opacity="0"/></linearGradient>
+ </defs>
+ <circle cx="127" cy="49" r="31" fill="url(#sky)"/>
+ <g stroke="#c6f7ee" stroke-width="1.7">
+  <path d="M37 67 85 34l21 14 28-17 42 29m-105-16 13 1 4-5 5 7 6-3M116 42l13 1 4-5 9 6 6-3" opacity=".65"/>
+  <path d="m156 14 7 4 7-6m6 11 5 3 6-5M60 26l6 3 5-4"/>
+  <path fill="#0d5362" d="M145 73V56l18-15 18 15v20m-40-21 22-18 22 18m-21-18h27l21 18h-27m23 0v15m-52 3V60h14v14m-14-14 14 14m0-14-14 14M190 61h9v6h-9z"/>
+  <path d="M161 51h5m21-15V26a7 7 0 0 1 14 0v18m-14-17h14"/>
+ </g>
+ <path stroke="#79ddb9" stroke-width="2" d="M54 72V53m0 14-9-3 9-27 9 27-9 3m175 5V52m0 12-10-3 10-30 10 30-10 3m18 11V60m0 9-6-3 6-19 7 19-7 3"/>
+ <g stroke="url(#field)" stroke-width="2.4">
+  <path d="M2 85Q71 52 176 86T298 83M3 95Q85 61 175 96T298 88M8 105Q81 72 160 105M3 114Q76 86 136 112M150 78Q224 57 299 82M184 86Q233 68 295 88M210 92Q243 81 290 90"/>
+ </g>
+</svg>
