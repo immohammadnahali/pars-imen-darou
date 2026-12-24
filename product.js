@@ -216,6 +216,15 @@
           <a class="profile-button profile-button-light" href="${contactUrl}">تماس با ما ${icon('arrow')}</a>
         </section>
 
+        ${product.slug === 'bioherbal-poultry' ? `<section class="profile-catalog-pages" aria-labelledby="bioherbal-pages-title">
+          <h2 id="bioherbal-pages-title">صفحه‌های کاتالوگ بیوهربال طیور</h2>
+          <div class="profile-catalog-grid">
+            ${[1, 2, 3].map(page => `<a href="assets/catalogs/bioherbal-poultry-catalog-${page}.webp" target="_blank" rel="noopener">
+              <img src="assets/catalogs/bioherbal-poultry-catalog-${page}.webp" width="930" height="1280" loading="lazy" decoding="async" alt="صفحهٔ ${page.toLocaleString('fa-IR')} کاتالوگ بیوهربال طیور">
+            </a>`).join('')}
+          </div>
+        </section>` : ''}
+
         ${papers.length ? `<section class="profile-papers" aria-labelledby="profile-papers-title">
           <h2 id="profile-papers-title">پژوهش‌های مرتبط</h2>
           ${papers.map(([id, title]) => `<a href="articles.html#paper-${id}">${escape(title)} <span aria-hidden="true">←</span></a>`).join('')}

@@ -489,7 +489,7 @@
 @media(max-width:600px) {
  .pid > :where(#home-main) > section.pid-hero.pid-hero::after {opacity:.22;height:90px;}
  .pid > :where(#home-main) > section.pid-hero.pid-hero::before {opacity:.36;}
- .pid .pid-hero + .pid-categories .pid-category:first-child {display:none;}
+ .pid .pid-hero + .pid-categories .pid-category:last-child {display:none;}
  .pid .pid-hero + .pid-categories {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 /* Keep the full photographic subject below the fixed header while retaining the frame. */
