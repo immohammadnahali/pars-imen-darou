@@ -447,3 +447,5 @@
 .staff-sahranavard{--portrait-width:146%;--portrait-top:-7%}
 .staff-norouzi{--portrait-width:112%;--portrait-top:-1%}
 .staff-azizi{--portrait-width:141%;--portrait-top:-7%;--portrait-center:33%}
+
+#people-main .about-person-copy {min-height:0}
