@@ -149,7 +149,7 @@
  #rail-body .read-back{margin-top:12px;padding-top:10px}
  #rail-body .rail-topics{gap:6px}
  #rail-body .rail-topics a{display:flex;align-items:center;gap:10px;padding:7px 12px;border:1px solid #fff;border-radius:14px;background:#ffffff8a;transition:background .2s,color .2s}
- .rail-topics a:before{content:"";width:10px;height:13px;border-radius:10px 1px;background:linear-gradient(135deg,#54ceb1,#027256)}
+
  #rail-body .rail-topics a:is(:hover,:focus-visible){background:#076c69;color:white}
  @keyframes open-tools{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 }
@@ -300,3 +300,5 @@
  .journal .journal-breadcrumb{padding-block-start:5px;margin-bottom:2px}
  .pid .journal .journal-hero #journal-title{font-size:16px;margin:3px 0}
 }
+
+.rail-topics .rail-topic-icon {width:24px;height:24px;flex:none;object-fit:contain}
