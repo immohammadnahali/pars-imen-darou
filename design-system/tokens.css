@@ -1,0 +1,96 @@
+/* Foundation. Keep raw values here and use role names in page styles. */
+:root {
+  --pid-blue-700: #124d91;
+  --pid-green-700: #087c45;
+  --pid-teal-800: #174c64;
+  --pid-slate-800: #244e62;
+  --pid-slate-600: #496877;
+  --pid-teal-950: #102d35;
+  --pid-mint-50: #f3f7f4;
+  --pid-aqua-50: #f3faf9;
+  --pid-white: #fff;
+  --pid-white-85: #ffffffd9;
+  --pid-white-79: #ffffffc9;
+  --pid-white-72: #ffffffb8;
+  --pid-white-93: #ffffffed;
+  --pid-frost: rgba(247,255,255,.58);
+  --pid-typeface: Vazirmatn;
+  --pid-size-xs: 12px;
+  --pid-size-sm: 14px;
+  --pid-size-md: 16px;
+  --pid-size-lg: 18px;
+  --pid-size-xl: 24px;
+  --pid-size-2xl: 30px;
+  --pid-space-1: 4px;
+  --pid-space-2: 8px;
+  --pid-space-3: 12px;
+  --pid-space-4: 16px;
+  --pid-space-5: 20px;
+  --pid-space-6: 24px;
+  --pid-space-8: 32px;
+  --pid-space-12: 48px;
+  --pid-space-16: 64px;
+  --pid-radius-sm: 12px;
+  --pid-radius-md: 16px;
+  --pid-radius-lg: 20px;
+  --pid-radius-xl: 24px;
+  --pid-radius-2xl: 28px;
+  --pid-radius-pill: 40px;
+  --pid-speed-fast: .2s;
+  --pid-speed-normal: .3s;
+
+  /* Semantic roles, including aliases used by existing templates. */
+  --pid-blue: var(--pid-blue-700);
+  --pid-green: var(--pid-green-700);
+  --pid-heading: var(--pid-blue);
+  --pid-ink: var(--pid-teal-800);
+  --pid-body-color: var(--pid-slate-800);
+  --pid-muted: var(--pid-slate-600);
+  --pid-forest: var(--pid-teal-950);
+  --pid-light: var(--pid-mint-50);
+  --pid-surface: var(--pid-aqua-50);
+  --pid-glass: var(--pid-frost);
+  --pid-font: var(--pid-typeface),Tahoma,sans-serif;
+  --pid-body-size: var(--pid-size-md);
+  --pid-body-leading: 1.9;
+  --pid-title-size: clamp(30px,3.15vw,46px);
+  --pid-title-weight: 800;
+  --pid-focus: 3px solid var(--pid-blue);
+  --pid-control-min: 44px;
+  --pid-content-width: min(1260px,92%);
+  --pid-action: linear-gradient(168deg,#1ba46dd9,var(--pid-green) 72%);
+  --pid-action-hover: linear-gradient(168deg,#2eb982,var(--pid-green));
+  --pid-action-alt: linear-gradient(125deg,#078056,#0b657a);
+  --pid-elevation: 0 8px 24px -13px #165c7040;
+
+  /* Component tokens */
+  --pid-button-bg: var(--pid-action);
+  --pid-button-hover: var(--pid-action-hover);
+  --pid-button-radius: var(--pid-radius-pill);
+  --pid-button-size: var(--pid-size-sm);
+  --pid-button-height: var(--pid-control-min);
+  --pid-button-shadow: inset 0 1px 0 #ffffff70,inset 0 -1px 0 #05643c40,0 4px 10px #087c451a;
+  --pid-card-surface: linear-gradient(110deg,#ffffff85,#ffffffef);
+  --pid-card-shadow: var(--pid-elevation);
+  --pid-card-radius: var(--pid-radius-xl);
+  --pid-card-padding: var(--pid-space-6);
+  --pid-field-surface: var(--pid-white-85);
+  --pid-field-radius: var(--pid-radius-md);
+  --pid-field-padding: var(--pid-space-3);
+  --pid-search-button: var(--pid-action-alt);
+  --pid-search-focus: 0 0 0 3px #149e8470,0 9px 24px #135a7220;
+}
+
+/* Template and Elementor compatibility; keep plugin variables local. */
+.pid {
+  --pid-ink: var(--pid-body-color);
+  --e-global-color-primary: var(--pid-heading);
+  --e-global-color-secondary: var(--pid-green);
+  --e-global-color-text: var(--pid-teal-800);
+  --e-global-color-accent: var(--pid-green);
+  --e-global-typography-primary-font-family: var(--pid-typeface);
+  --e-global-typography-primary-font-weight: var(--pid-title-weight);
+  --e-global-typography-secondary-font-family: var(--pid-typeface);
+  --e-global-typography-text-font-family: var(--pid-typeface);
+  --e-global-typography-accent-font-family: var(--pid-typeface);
+}

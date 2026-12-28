@@ -1,0 +1,39 @@
+/* Opt-in building blocks. The shared header, footer and Elementor buttons
+   keep their native markup and consume the same tokens. */
+.pid .pid-card {
+  padding:var(--pid-card-padding);border:1px solid var(--pid-white);
+  border-radius:var(--pid-card-radius);background:var(--pid-card-surface);
+  box-shadow:var(--pid-card-shadow);backdrop-filter:blur(12px)
+}
+.pid .pid-action {
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--pid-space-2);
+  padding:9px 25px;min-height:var(--pid-button-height);font-size:var(--pid-button-size);
+  font-weight:600;line-height:var(--pid-body-leading);color:var(--pid-white);
+  border:1px solid #ffffff88;border-radius:var(--pid-button-radius);
+  background:var(--pid-button-bg);box-shadow:var(--pid-button-shadow)
+}
+.pid .pid-action:is(:hover,:focus-visible):not(:disabled){background:var(--pid-button-hover)}
+.pid .pid-action:active:not(:disabled){box-shadow:inset 0 2px 6px #002b3650}
+.pid .pid-action.is-secondary{--pid-button-bg:var(--pid-white-79);--pid-button-hover:var(--pid-white);color:var(--pid-ink);border-color:#9ed5c9}
+.pid :is(.pid-field,.pid-action):disabled{cursor:not-allowed;background:#e4eeeb;color:#506874;box-shadow:none}
+.pid .pid-field {
+  min-width:0;width:100%;min-height:var(--pid-control-min);
+  padding:var(--pid-space-2) var(--pid-field-padding);background:var(--pid-field-surface);
+  border:1px solid #83b9ad;border-radius:var(--pid-field-radius);color:var(--pid-ink);font:inherit
+}
+.pid .pid-field[aria-invalid=true]{border-color:#a13028}
+.pid .pid-error{color:#982a22;font-size:var(--pid-size-sm)}
+.pid :is(.pid-field,.pid-action):focus-visible{outline:var(--pid-focus);outline-offset:3px}
+.pid .pid-tag{display:inline-flex;align-items:center;padding:1px var(--pid-space-3);border-radius:var(--pid-radius-pill);font-size:var(--pid-size-sm);font-weight:600;background:#def6eb;color:#08694a}
+.pid .pid-disclosure{background:var(--pid-white-79);border:1px solid var(--pid-white);border-radius:var(--pid-radius-md);padding:var(--pid-space-4)}
+.pid .pid-disclosure summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;color:var(--pid-heading);list-style:none}
+.pid .pid-disclosure summary::-webkit-details-marker{display:none}
+.pid .pid-disclosure summary:after{content:"+";font-size:var(--pid-size-xl);line-height:1}
+.pid .pid-disclosure[open] summary:after{content:"−"}
+.pid .pid-disclosure[open] summary{color:var(--pid-green)}
+.pid .pid-disclosure p{padding-top:var(--pid-space-3)}
+@media(prefers-reduced-motion:no-preference){
+ .pid .pid-action{transition:box-shadow var(--pid-speed-fast),color var(--pid-speed-fast)}
+ .pid .pid-disclosure::details-content{transition:content-visibility var(--pid-speed-normal) allow-discrete,block-size var(--pid-speed-normal);block-size:0;overflow:hidden;interpolate-size:allow-keywords}
+ .pid .pid-disclosure[open]::details-content{block-size:auto}
+}

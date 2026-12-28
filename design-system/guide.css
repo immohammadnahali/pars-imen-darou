@@ -1,0 +1,53 @@
+.pid.guide{padding-top:0;overflow:visible;background:var(--pid-surface);padding-bottom:80px}
+.guide header{position:sticky;top:0;z-index:3;backdrop-filter:blur(20px);background:var(--pid-white-93);box-shadow:var(--pid-card-shadow)}
+.guide header .pid-wrap,.guide nav,.actions{display:flex;align-items:center;gap:var(--pid-space-5)}
+.guide header .pid-wrap{justify-content:space-between;padding:15px 0}
+.guide header img{width:192px}
+.guide nav{font-weight:600;white-space:nowrap;overflow-x:auto}
+.guide nav a:hover,.examples a:hover{color:var(--pid-green)}
+.intro{position:relative;isolation:isolate;padding:70px 0;background:linear-gradient(115deg,#c7f1f0,#eafaf5)}
+.intro:before{content:"";position:absolute;inset:0 40% 0 0;background:url(../assets/botanical.webp) center/cover;mask-image:linear-gradient(90deg,black 25%,transparent 99%);z-index:-1}
+.guide .intro h1{font-size:clamp(34px,4.2vw,58px);margin:10px 0}
+.intro p:first-child{color:var(--pid-green);font-weight:700}
+.guide section{margin-top:48px;scroll-margin-top:135px}
+.guide section>h2{font-size:clamp(22px,2.1vw,30px);margin-bottom:18px}
+.guide section>p{margin:14px 0;color:var(--pid-muted)}
+.pair,.swatches,.examples,.curves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.brand{margin:0;text-align:center;padding:24px;border-radius:var(--pid-card-radius);background:white;box-shadow:var(--pid-card-shadow)}
+.guide .brand img{height:94px;object-fit:contain;max-width:65%;margin:0 auto 15px}
+.brand.dark{background:var(--pid-forest);color:white}
+.swatches,.examples{grid-template-columns:repeat(4,minmax(0,1fr))}
+.guide button:has(i),.examples a{background:white;border:1px solid #d5ece6;border-radius:18px;padding:12px;box-shadow:var(--pid-card-shadow);text-align:start}
+.guide button:has(i):hover{border-color:var(--pid-green)}
+.guide i{display:block;background:var(--value);height:78px;border-radius:11px;margin-bottom:10px}
+.guide code,.guide button bdi{direction:ltr;display:block;font:13px/1.8 monospace;color:var(--pid-muted)}
+.guide p code{display:inline-block}
+.paper>div{display:grid;grid-template-columns:140px 1fr;align-items:baseline;gap:12px;padding:16px 0}
+.paper>div+div{border-top:1px solid #cee4de}
+.paper span,.paper small{color:var(--pid-muted);font-size:var(--pid-size-sm)}
+.paper strong{font-size:var(--pid-title-size);line-height:1.55;font-weight:var(--pid-title-weight);color:var(--pid-heading)}
+.guide .measure button{display:flex;gap:12px;align-items:center;width:100%;padding:5px;border:none;box-shadow:none;background:none}
+.guide .measure i{background:var(--pid-green);height:9px;width:var(--value);margin:0}
+.measure code{margin-inline-start:auto}
+.curves button{min-width:0}
+.curves i{background:#d9f3ea;border:1px solid #77caba;border-radius:var(--value);height:45px}
+.stack{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.stack .pid-action{align-self:flex-start}
+.actions{flex-wrap:wrap;gap:10px}
+.guide .examples img{height:135px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.notice:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pid-forest);color:white;border-radius:18px;padding:8px 18px;z-index:4}
+@media(max-width:850px){
+ .pair{grid-template-columns:1fr}
+ .swatches,.examples{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .guide header .pid-wrap{flex-direction:column;align-items:stretch;gap:12px;padding:10px 0}
+ .guide header img{width:148px;margin:auto}
+ .guide nav{font-size:14px}
+ .intro{padding:42px 0}
+ .intro:before{opacity:.33}
+ .guide .pid-card{--pid-card-padding:16px}
+ .paper>div{grid-template-columns:1fr}
+ .guide code,.guide button bdi{font-size:11px;overflow-wrap:anywhere}
+ .guide .examples img{height:94px}
+ .examples a{font-size:14px}
+ .curves{gap:7px}
+}
