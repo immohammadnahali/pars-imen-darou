@@ -12,7 +12,7 @@ def build_index(root, home, profiles):
         rows.append(dict(kind=kind, title=title, url=url, summary=summary,
                          image=image, label=label, terms=terms))
     for p in profiles:
-        terms = ' '.join([p['form'], p['targets'], *p['active'], p['card']['description'], *p['card']['benefits'], p['overview'], *p['benefits'], p.get('mechanism','')])
+        terms = ' '.join([p['form'], p['targets'], *p['active'], p['card']['description'], *p['card']['benefits'], p['overview'], *p['benefits'], p.get('mechanism') or '', *(p.get('composition') or []), p.get('absorption') or ''])
         add('product', p['name'], 'product.html?product='+p['slug'], p['summary'],
             p['image'], groups[p['group']], terms)
         rows[-1]['english'] = p['englishName']

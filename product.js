@@ -179,7 +179,8 @@
           <h2 id="profile-specs-title">مشخصات فرآورده</h2>
           <div class="profile-spec-grid">
             <div class="profile-spec-column">
-              ${specCard('مواد فعال', 'flask', list(product.active), 'profile-active')}
+              ${specCard('ترکیبات', 'flask', list(product.composition), 'profile-composition')}
+              ${specCard(product.activeTitle || (product.group === 'livestock' ? 'مواد مؤثره' : 'مواد فعال'), 'flask', list(product.active), 'profile-active')}
               ${specCard('توضیحات', 'doc', paragraph(product.overview), 'profile-description')}
               ${specCard('روش مصرف', 'drop', paragraph(product.route), 'profile-route')}
             </div>
@@ -191,7 +192,8 @@
             <div class="profile-spec-column">
               ${specCard('مکانیسم عمل', 'gear', paragraph(product.mechanism), 'profile-mechanism')}
               ${specCard('دوز مصرف', 'capsule', list(product.dose) || paragraph('در بروشور موجود مقدار مشخصی درج نشده است.'), 'profile-dose')}
-              ${specCard('موارد منع مصرف', 'warning', paragraph(product.contra || 'در اطلاعات منتشرشده برای این فرآورده موردی درج نشده است.'), 'profile-contra')}
+              ${product.hideContra ? '' : specCard('موارد منع مصرف', 'warning', paragraph(product.contra || 'در اطلاعات منتشرشده برای این فرآورده موردی درج نشده است.'), 'profile-contra')}
+              ${specCard('درصدهای جذب', 'doc', product.absorption ? paragraph(product.absorption) : '', 'profile-absorption')}
             </div>
           </div>
         </section>
